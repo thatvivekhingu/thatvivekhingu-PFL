@@ -108,15 +108,24 @@ export default function RootLayout({
             <Navbar navItems={data.nav} />
             <CommandPalette posts={palettePosts} />
             
-            {/* Responsive Minecraft Atmosphere Background (Desktop & Mobile) */}
-            <div className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden">
+            {/* Responsive Minecraft Atmosphere Background (Desktop & Mobile) - Mobile Viewport Locked */}
+            <div 
+              className="fixed top-0 left-0 w-full h-full h-[100lvh] min-h-screen pointer-events-none select-none overflow-hidden -z-10"
+              style={{
+                transform: "translate3d(0, 0, 0)",
+                WebkitTransform: "translate3d(0, 0, 0)",
+                willChange: "transform",
+                backfaceVisibility: "hidden",
+                WebkitBackfaceVisibility: "hidden",
+              }}
+            >
               {/* Desktop View */}
               <Image
                 src="/images/minecraft-desktop.jpg"
                 alt="Minecraft Atmosphere Desktop"
                 fill
                 priority
-                className="hidden md:block object-cover object-center opacity-85 sm:opacity-90 scale-100"
+                className="hidden md:block object-cover object-center opacity-65 sm:opacity-75 scale-100"
               />
               {/* Mobile View */}
               <Image
@@ -124,9 +133,9 @@ export default function RootLayout({
                 alt="Minecraft Atmosphere Mobile"
                 fill
                 priority
-                className="block md:hidden object-cover object-top opacity-85 scale-100"
+                className="block md:hidden object-cover object-center opacity-60 scale-100"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/35 to-black/50 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/70 to-black/85 pointer-events-none" />
             </div>
 
             <Image

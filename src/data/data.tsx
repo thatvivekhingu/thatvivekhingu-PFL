@@ -73,6 +73,30 @@ export const scratchMemes: ScratchMemeItem[] = [
   { id: "giphy-remote-cat", src: "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif", title: "Remote Engineer Daily Standup", isNew: true, weight: 25 },
 
   // ==========================================
+  // 20 NEW CELEBRITY MEMES & REACTIONS (GIPHY CELEBRITIES)
+  // ==========================================
+  { id: "giphy-christian-bale", src: "https://media.giphy.com/media/YHYmMLkOmqoo/giphy.gif", title: "Christian Bale Nodding", isNew: true, weight: 25 },
+  { id: "giphy-pedro-pascal", src: "https://media.giphy.com/media/UbxFdggPrb83YduBIo/giphy.gif", title: "Pedro Pascal Laughing & Crying", isNew: true, weight: 25 },
+  { id: "giphy-the-rock", src: "https://media.giphy.com/media/rwApXbqRbLeH/giphy.gif", title: "Dwayne 'The Rock' Johnson Eyebrow", isNew: true, weight: 25 },
+  { id: "giphy-keanu-reeves", src: "https://media.giphy.com/media/fWfowxJtHySJ0SGCgN/giphy.gif", title: "Keanu Reeves Woah", isNew: true, weight: 25 },
+  { id: "giphy-steve-carell", src: "https://media.giphy.com/media/IZhCxKe49d3by/giphy.gif", title: "Steve Carell No God Please No", isNew: true, weight: 25 },
+  { id: "giphy-ryan-gosling", src: "https://media.giphy.com/media/QqJeyJawYwIDrGHrwf/giphy.gif", title: "Ryan Gosling Classic Smile", isNew: true, weight: 25 },
+  { id: "giphy-brad-pitt", src: "https://media.giphy.com/media/124qHhp74Mg9ri/giphy.gif", title: "Brad Pitt Thumbs Up", isNew: true, weight: 25 },
+  { id: "giphy-arnold-schwarzenegger", src: "https://media.giphy.com/media/pHb82xtBPfqEg/giphy.gif", title: "Arnold Schwarzenegger Epic Handshake", isNew: true, weight: 25 },
+  { id: "giphy-ben-stiller", src: "https://media.giphy.com/media/wi8Ez1mwRcKGI/giphy.gif", title: "Ben Stiller Do It", isNew: true, weight: 25 },
+  { id: "giphy-bruce-lee", src: "https://media.giphy.com/media/Sxh04mKq6H8Yg/giphy.gif", title: "Bruce Lee Come On", isNew: true, weight: 25 },
+  { id: "giphy-bruce-willis", src: "https://media.giphy.com/media/l0MYGb1LuZ3n7dRnO/giphy.gif", title: "Bruce Willis Smirk", isNew: true, weight: 25 },
+  { id: "giphy-adam-devine", src: "https://media.giphy.com/media/2pU8T0OTNkmre/giphy.gif", title: "Adam DeVine Celebration", isNew: true, weight: 25 },
+  { id: "giphy-adam-sandler", src: "https://media.giphy.com/media/vghskRXiOFUCkVAp3D/giphy.gif", title: "Adam Sandler Wow", isNew: true, weight: 25 },
+  { id: "giphy-al-pacino", src: "https://media.giphy.com/media/aJlKIh8Kh0NLa/giphy.gif", title: "Al Pacino Classic", isNew: true, weight: 25 },
+  { id: "giphy-alec-baldwin", src: "https://media.giphy.com/media/3ov9k3Pq54ky2rNyp2/giphy.gif", title: "Alec Baldwin Laugh", isNew: true, weight: 25 },
+  { id: "giphy-andrew-garfield", src: "https://media.giphy.com/media/3oz8xywxxNIjaZUJnG/giphy.gif", title: "Andrew Garfield Wink", isNew: true, weight: 25 },
+  { id: "giphy-aubrey-plaza", src: "https://media.giphy.com/media/lqpfdJr57GAOQHSuLr/giphy.gif", title: "Aubrey Plaza Deadpan", isNew: true, weight: 25 },
+  { id: "giphy-alison-brie", src: "https://media.giphy.com/media/y9b4QeK13CoGk/giphy.gif", title: "Alison Brie Celebration", isNew: true, weight: 25 },
+  { id: "giphy-angelina-jolie", src: "https://media.giphy.com/media/dCo8PmOs8EMsU/giphy.gif", title: "Angelina Jolie Smile", isNew: true, weight: 25 },
+  { id: "giphy-anne-hathaway", src: "https://media.giphy.com/media/pMqwdByIQgQc8/giphy.gif", title: "Anne Hathaway Excitement", isNew: true, weight: 25 },
+
+  // ==========================================
   // 31 BRAND NEW DEVELOPER MEMES (High Priority ~98% Weighted)
   // ==========================================
   { id: "php-panic", src: "/memes/meme-php-panic.gif", title: "PHP Code Stressed Dev", isNew: true, weight: 15 },

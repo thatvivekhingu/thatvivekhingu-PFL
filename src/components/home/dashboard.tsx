@@ -218,7 +218,7 @@ export default function Dashboard() {
         >
           <NumberTicker
             value={totalCoffees}
-            className="whitespace-pre-wrap text-2xl sm:text-3xl font-semibold tracking-tighter text-muted-foreground"
+            className="whitespace-pre-wrap text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground dark:text-white"
           />
         </GridItem>
         <GridItem
@@ -231,7 +231,7 @@ export default function Dashboard() {
         >
           <NumberTicker
             value={totalHours}
-            className="whitespace-pre-wrap text-2xl sm:text-3xl font-semibold tracking-tighter text-muted-foreground"
+            className="whitespace-pre-wrap text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground dark:text-white"
           />
         </GridItem>
         <GridItem
@@ -331,7 +331,7 @@ const GridItem = ({ area, icon, title, children, transitionDuration = "300ms", t
 
         <div
           className={`group/glow relative flex h-full flex-col ${
-            area === "contact" ? "justify-start gap-2.5 sm:gap-3" : "justify-between gap-2"
+            area === "contact" ? "justify-between" : "justify-between gap-2"
           } overflow-hidden rounded-lg border-0.75 p-3.5 sm:p-4 shadow-[0px_0px_12px_0px_#ebecf0] dark:shadow-[0px_0px_27px_0px_#2D2D2D] bg-background transition-all`}
           style={{
             transitionDuration,
@@ -346,7 +346,9 @@ const GridItem = ({ area, icon, title, children, transitionDuration = "300ms", t
               </h3>
             </div>
           </div>
-          <div>{children}</div>
+          <div className={area === "contact" ? "flex-1 flex flex-col justify-around mt-1" : undefined}>
+            {children}
+          </div>
         </div>
       </div>
     </li>
@@ -403,7 +405,7 @@ const getConnectBrandClass = (label: string) => {
 
 const ContactMe = () => {
   return (
-    <div className="flex flex-col gap-2 sm:gap-2.5 pt-0.5 pb-1 relative">
+    <div className="flex flex-col justify-around h-full flex-1 gap-2.5 sm:gap-3.5 md:gap-4 py-1 sm:py-2 relative">
       <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
         <defs>
           <linearGradient id="connect-ig-gradient" x1="100%" y1="100%" x2="0%" y2="0%">
@@ -421,14 +423,14 @@ const ContactMe = () => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={aria}
-          className="flex items-center gap-2 group py-0.5"
+          className="flex items-center gap-2.5 sm:gap-3 group py-0.5 sm:py-1"
         >
           {React.cloneElement(icon, {
-            className: `h-3.5 w-3.5 sm:h-4 sm:w-4 text-muted-foreground transition-all duration-300 group-hover:animate-wiggle group-hover:scale-125 ${getConnectBrandClass(
+            className: `h-4 w-4 sm:h-5 sm:w-5 md:h-5.5 md:w-5.5 text-muted-foreground transition-all duration-300 group-hover:animate-wiggle group-hover:scale-125 ${getConnectBrandClass(
               label
             )}`,
           })}
-          <span className={`text-xs sm:text-[13px] text-muted-foreground transition-all duration-300 group-hover:font-semibold ${getConnectBrandClass(label)}`}>
+          <span className={`text-sm sm:text-base md:text-[17px] text-muted-foreground transition-all duration-300 group-hover:font-semibold ${getConnectBrandClass(label)}`}>
             {label}
           </span>
         </a>

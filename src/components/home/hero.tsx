@@ -254,20 +254,7 @@ export default function Hero() {
 }
 
 const getStatus = () => {
-  const now = new Date();
-  const localTime = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Kolkata",
-    hour: "numeric",
-    hour12: false,
-  }).format(now);
-
-  const currentHour = parseInt(localTime, 10);
-
-  if (currentHour >= 9 && currentHour < 23) {
-    return { status: "Available for Building & Collaborating", dotColor: "green" };
-  } else {
-    return { status: "Building in Stealth Mode", dotColor: "amber" };
-  }
+  return { status: "Open to Work: Available for AI/ML Internships", dotColor: "green" };
 };
 
 const getBrandClasses = (label: string, isWiggling: boolean) => {
