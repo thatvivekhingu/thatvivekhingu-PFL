@@ -47,6 +47,7 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "shiki": "^4.1.0",
+    "sharp": "^0.33.5",
     "tailwind-merge": "^3.0.2",
     "tw-animate-css": "^1.2.4",
     "unified": "^11.0.5"

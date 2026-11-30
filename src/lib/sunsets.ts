@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import sharp from "sharp";
 import { data } from "@/data/data";
 
 export interface SunsetPhoto {
@@ -19,6 +18,8 @@ const IMAGE_RE = /\.(webp|jpe?g|png|avif)$/i;
  */
 async function makeBlurDataURL(file: string): Promise<string | undefined> {
   try {
+    const sharpModule = await import("sharp");
+    const sharp = sharpModule.default || sharpModule;
     const buffer = await sharp(file)
       .resize(16, 16, { fit: "inside" })
       .webp({ quality: 40 })
