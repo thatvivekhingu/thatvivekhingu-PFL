@@ -1,0 +1,12 @@
+# Documentation & repo meta
+README.md
+NOTICE
+LICENSE
+CLAUDE.md
+
+# Readme screenshots
+public/screenshots/
+
+# Temporary / dev
+scratch/
+*.log
