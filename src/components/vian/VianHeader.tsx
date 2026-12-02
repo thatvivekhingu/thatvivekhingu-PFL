@@ -79,7 +79,7 @@ export function VianHeader({
             {/* Profile Avatar */}
             <div className="relative h-8.5 w-8.5 shrink-0 rounded-full overflow-hidden border border-black/10 dark:border-white/10 shadow-xs">
               <Image
-                src="/avatars/pixel-avatar.png"
+                src="/avatars/vivek-voxel-logo.png"
                 alt="Vian"
                 fill
                 sizes="34px"
@@ -157,7 +157,7 @@ export function VianHeader({
               <div className="flex items-center gap-3 pb-3 border-b border-black/[0.06] dark:border-white/10">
                 <div className="relative h-12 w-12 rounded-full overflow-hidden border border-black/10 shadow-xs shrink-0">
                   <Image
-                    src="/avatars/pixel-avatar.png"
+                    src="/avatars/vivek-voxel-logo.png"
                     alt="Vian"
                     fill
                     sizes="48px"

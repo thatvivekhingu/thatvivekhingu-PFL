@@ -21,7 +21,7 @@ export const AnimatedLogo = ({
       title="Vivek Hingu • Home"
     >
       <Image
-        src="/avatars/pixel-avatar.png"
+        src="/avatars/vivek-voxel-logo.png"
         alt="Vivek Hingu Logo"
         fill
         sizes="48px"

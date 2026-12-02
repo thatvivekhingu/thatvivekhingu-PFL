@@ -56,11 +56,11 @@ export const metadata: Metadata = {
   description: "Personal portfolio of Vivek Hingu, AI/ML Engineer specializing in machine learning, voice systems, and modern AI applications.",
   icons: {
     icon: [
-      { url: "/favicon.ico" },
-      { url: "/favicon-196.png", sizes: "196x196", type: "image/png" },
-      { url: "/avatars/pixel-avatar.png", type: "image/png" },
+      { url: "/favicon.ico?v=2" },
+      { url: "/favicon-196.png?v=2", sizes: "196x196", type: "image/png" },
+      { url: "/avatars/vivek-voxel-logo.png", type: "image/png" },
     ],
-    apple: [{ url: "/apple-icon-180.png", sizes: "180x180" }],
+    apple: [{ url: "/apple-icon-180.png?v=2", sizes: "180x180" }],
   },
   openGraph: {
     type: "website",

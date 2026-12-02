@@ -18,6 +18,7 @@ const SECTIONS: SectionMarker[] = [
   { id: "projects", code: "05", label: "BUILDS // CODE" },
   { id: "achievements", code: "06", label: "RECEIPTS // WINS" },
   { id: "earth", code: "07", label: "EARTH // ORBIT" },
+  { id: "mario-arcade", code: "08", label: "ARCADE // MARIO" },
 ];
 
 export function ReadingRail() {

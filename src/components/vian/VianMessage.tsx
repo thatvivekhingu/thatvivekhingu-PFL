@@ -70,7 +70,7 @@ export function VianMessage({
           {/* Contact Avatar */}
           <div className="mt-0.5 relative h-7.5 w-7.5 shrink-0 overflow-hidden rounded-full border border-black/10 dark:border-white/10 shadow-xs">
             <Image
-              src="/avatars/pixel-avatar.png"
+              src="/avatars/vivek-voxel-logo.png"
               alt="Vian"
               fill
               sizes="30px"

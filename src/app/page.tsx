@@ -6,6 +6,7 @@ import Achievements from "@/components/home/achievements"
 import HackathonBox from "@/components/home/hackathon-box"
 import VianSection from "@/components/home/vian-section";
 import Earth from "@/components/home/earth"
+import MarioArcade from "@/components/home/mario-arcade"
 import SkillsStack from "@/components/home/skills-stack";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { getSunsetPhotos } from "@/lib/sunsets";
@@ -75,6 +76,11 @@ export default async function Home() {
         <BlurFade delay={BLUR_FADE_DELAY * 7} offset={0} inView>
           <section id="earth" className="scroll-mt-16 sm:scroll-mt-24 w-full">
             <Earth photos={sunsetPhotos} />
+          </section>
+        </BlurFade>
+        <BlurFade delay={BLUR_FADE_DELAY * 8} offset={0} inView>
+          <section id="mario-arcade" className="scroll-mt-16 sm:scroll-mt-24 w-full pb-6 sm:pb-10">
+            <MarioArcade />
           </section>
         </BlurFade>
       </div>

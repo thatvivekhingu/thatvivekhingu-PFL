@@ -28,7 +28,7 @@ export function VianLauncher({ onClick, isOpen }: VianLauncherProps) {
       {/* Profile Avatar Logo */}
       <div className="relative h-full w-full overflow-hidden rounded-full">
         <Image
-          src="/avatars/pixel-avatar.png"
+          src="/avatars/vivek-voxel-logo.png"
           alt="Vian"
           fill
           sizes="52px"

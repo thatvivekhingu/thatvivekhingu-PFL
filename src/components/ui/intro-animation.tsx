@@ -4,53 +4,15 @@ import React, { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { playTapSound } from "@/lib/sound";
 
-interface IntroPair {
-  en: string;
-  hi: string;
-}
-
-const INTRO_PAIRS: IntroPair[] = [
-  { en: "You actually came...", hi: "अब तो दिखाना पड़ेगा भाई." },
-  { en: "So you're here...", hi: "चलो, अब देख ही लो." },
-  { en: "You clicked the link...", hi: "अब फँस गए भाई." },
-  { en: "You made it here...", hi: "अब वापस मत जाना." },
-  { en: "You actually opened it...", hi: "अब इज़्ज़त का सवाल है." },
-  { en: "So you found me...", hi: "चल भाई, शुरू करते हैं." },
-  { en: "You're here already...", hi: "अब क्या ही छुपाना." },
-  { en: "You came this far...", hi: "अब थोड़ा देख भी लो." },
-  { en: "You clicked it...", hi: "चलो, अब देखते हैं क्या होता है." },
-  { en: "You're finally here...", hi: "अब मेहनत दिखानी पड़ेगी." },
-  { en: "You made it...", hi: "चल भाई, अंदर चलते हैं." },
-  { en: "You really wanted to see it...", hi: "अब भुगतो." },
-  { en: "You opened my portfolio...", hi: "अब judge मत करना भाई." },
-  { en: "So this is happening...", hi: "चलो, शुरू करते हैं." },
-  { en: "You came looking for something...", hi: "देखते हैं क्या मिलता है." },
-  { en: "You found the portfolio...", hi: "अब उम्मीदें कम रखना." },
-  { en: "You're still here...", hi: "भाई, respect." },
-  { en: "You clicked the button...", hi: "अब मेरी बारी है." },
-  { en: "You made it this far...", hi: "अब दो मिनट दे दे." },
-  { en: "Alright, you're here...", hi: "अब अपना ही समझो." },
-  { en: "You actually made it here...", hi: "अब CV देखने की जरूरत नहीं पड़ेगी भाई." },
-  { en: "You were curious, huh?", hi: "अब curiosity का इलाज भी देख लो." },
-  { en: "You wanted to see my work...", hi: "तो फिर बैठो, मेहनत दिखाते हैं." },
-  { en: "You found the secret page...", hi: "अब secret रखना मुश्किल है भाई." },
-  { en: "Still scrolling?", hi: "भाई नौकरी देने आए हो क्या?" },
-  { en: "You came for the projects...", hi: "Projects भी हैं, tension मत ले." },
-  { en: "You made it past the intro...", hi: "अब असली खेल शुरू होता है." },
-  { en: "Looking for experience?", hi: "पहले projects देख लो, फिर फैसला करना." },
-  { en: "You stayed this long...", hi: "अब तारीफ करके ही जाना." },
-  { en: "You want to know what I do?", hi: "चलो भाई, काम की बात करते हैं." },
-  { en: "You thought I was done?", hi: "अभी तो trailer था भाई." },
-  { en: "You reached the good part...", hi: "अब screen मत छोड़ना." },
-  { en: "You came to judge my skills...", hi: "भाई पहले खुद का GitHub दिखा." },
-  { en: "You found me...", hi: "अब bookmark करके जाना." },
-];
+const INTRO_LINES = {
+  first: "Hey, Stranger",
+  second: "You've found something different",
+};
 
 export function IntroAnimation() {
   const [shouldShow, setShouldShow] = useState(true);
-  const [activePair, setActivePair] = useState<IntroPair>(() => INTRO_PAIRS[0]);
   const [displayedText, setDisplayedText] = useState("");
-  const [currentStep, setCurrentStep] = useState<"en" | "hi">("en");
+  const [currentStep, setCurrentStep] = useState<"first" | "second">("first");
   const [isTypingDone, setIsTypingDone] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
@@ -69,8 +31,6 @@ export function IntroAnimation() {
       }
     } catch {}
 
-    const randomIndex = Math.floor(Math.random() * INTRO_PAIRS.length);
-    setActivePair(INTRO_PAIRS[randomIndex]);
     setShouldShow(true);
   }, []);
 
@@ -114,14 +74,16 @@ export function IntroAnimation() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleSkip]);
 
-  // Cinematic Relaxed Typing Engine: English -> Hold (1.4s) -> Hindi -> Hold (1.5s) -> Red line curtain (1.4s)
+  // Cinematic Relaxed Typing Engine: Line 1 -> Hold (1.2s) -> Line 2 -> Hold (1.4s) -> Red line curtain (1.4s)
   useEffect(() => {
-    if (!shouldShow || isComplete || !activePair) return;
+    if (!shouldShow || isComplete) return;
 
-    if (currentStep === "en") {
+    let holdTimeout: ReturnType<typeof setTimeout> | undefined;
+
+    if (currentStep === "first") {
       let index = 0;
-      const target = activePair.en;
-      const enInterval = setInterval(() => {
+      const target = INTRO_LINES.first;
+      const firstInterval = setInterval(() => {
         index++;
         setDisplayedText(target.slice(0, index));
 
@@ -131,42 +93,46 @@ export function IntroAnimation() {
         }
 
         if (index >= target.length) {
-          clearInterval(enInterval);
+          clearInterval(firstInterval);
           setIsTypingDone(true);
 
-          // Hold English for 1.4 seconds so user can read comfortably
-          setTimeout(() => {
+          holdTimeout = setTimeout(() => {
             setIsTypingDone(false);
             setDisplayedText("");
-            setCurrentStep("hi");
+            setCurrentStep("second");
             playTapSound("hover");
-          }, 1400);
+          }, 1200);
         }
       }, 55);
 
-      return () => clearInterval(enInterval);
-    } else if (currentStep === "hi") {
+      return () => {
+        clearInterval(firstInterval);
+        if (holdTimeout) clearTimeout(holdTimeout);
+      };
+    } else if (currentStep === "second") {
       let index = 0;
-      const target = activePair.hi;
-      const hiInterval = setInterval(() => {
+      const target = INTRO_LINES.second;
+      const secondInterval = setInterval(() => {
         index++;
         setDisplayedText(target.slice(0, index));
 
         if (index >= target.length) {
-          clearInterval(hiInterval);
+          clearInterval(secondInterval);
           setIsTypingDone(true);
 
-          // After Hindi finishes, hold for 1.5 seconds so punchline lands
-          setTimeout(() => {
+          holdTimeout = setTimeout(() => {
             setIsRevealing(true);
             playTapSound("access_granted");
-          }, 1500);
+          }, 1400);
         }
-      }, 60);
+      }, 55);
 
-      return () => clearInterval(hiInterval);
+      return () => {
+        clearInterval(secondInterval);
+        if (holdTimeout) clearTimeout(holdTimeout);
+      };
     }
-  }, [shouldShow, isComplete, activePair, currentStep]);
+  }, [shouldShow, isComplete, currentStep]);
 
   if (!shouldShow || isComplete) return null;
 

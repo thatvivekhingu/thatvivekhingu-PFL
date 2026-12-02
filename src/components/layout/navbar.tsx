@@ -109,7 +109,7 @@ export const Navbar = ({
               aria-label="Vivek Hingu Home"
             >
               <Image
-                src="/avatars/pixel-avatar.png"
+                src="/avatars/vivek-voxel-logo.png"
                 alt="Vivek Hingu"
                 width={40}
                 height={40}

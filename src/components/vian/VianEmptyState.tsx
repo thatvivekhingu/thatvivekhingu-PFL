@@ -8,7 +8,7 @@ export function VianEmptyState() {
       <div className="relative mb-2.5">
         <div className="relative h-20 w-20 overflow-hidden rounded-full border-2 border-emerald-500/60 shadow-xl p-0.5">
           <Image
-            src="/avatars/pixel-avatar.png"
+            src="/avatars/vivek-voxel-logo.png"
             alt="Vian"
             fill
             sizes="80px"
