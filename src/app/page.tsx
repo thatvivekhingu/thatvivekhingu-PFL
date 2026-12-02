@@ -1,17 +1,19 @@
+import dynamic from "next/dynamic"
 import Hero from "@/components/home/hero"
 import Education from "@/components/home/education"
 import Dashboard from "@/components/home/dashboard";
 import Projects from "@/components/home/projects"
-import Achievements from "@/components/home/achievements"
-import HackathonBox from "@/components/home/hackathon-box"
 import VianSection from "@/components/home/vian-section";
-import Earth from "@/components/home/earth"
-import MarioArcade from "@/components/home/mario-arcade"
 import SkillsStack from "@/components/home/skills-stack";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { getSunsetPhotos } from "@/lib/sunsets";
 import { IntroAnimation } from "@/components/ui/intro-animation";
 import { ReadingRail } from "@/components/layout/reading-rail";
+
+const Achievements = dynamic(() => import("@/components/home/achievements"));
+const HackathonBox = dynamic(() => import("@/components/home/hackathon-box"));
+const Earth = dynamic(() => import("@/components/home/earth"));
+const MarioArcade = dynamic(() => import("@/components/home/mario-arcade"));
 
 const BLUR_FADE_DELAY = 0.005;
 

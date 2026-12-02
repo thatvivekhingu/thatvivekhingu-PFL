@@ -132,7 +132,6 @@ export default function Achievements() {
                     alt={PANELS[0].alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 42vw"
-                    priority
                     className="object-cover w-full h-full group-hover/panel:scale-105 transition-transform duration-500"
                   />
 
@@ -204,7 +203,6 @@ export default function Achievements() {
                     alt={PANELS[1].alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 42vw"
-                    priority
                     className="object-cover w-full h-full group-hover/panel:scale-105 transition-transform duration-500"
                   />
 
@@ -278,7 +276,6 @@ export default function Achievements() {
                     alt={PANELS[2].alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 30vw"
-                    priority
                     className="object-cover w-full h-full group-hover/panel:scale-105 transition-transform duration-500"
                   />
 
@@ -352,7 +349,6 @@ export default function Achievements() {
                     alt={PANELS[3].alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 35vw"
-                    priority
                     className="object-cover w-full h-full group-hover/panel:scale-105 transition-transform duration-500"
                   />
 

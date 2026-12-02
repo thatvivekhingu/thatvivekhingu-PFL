@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import {
   IconSchool,
   IconCalendar,
@@ -64,14 +65,25 @@ export default function Education() {
                   </span>
                 </div>
 
-                {/* Degree & Institution */}
-                <div>
-                  <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight group-hover:text-[#3B82F6] transition-colors">
-                    {EDUCATION_DATA.degree}
-                  </h3>
-                  <p className="text-sm text-zinc-300 font-medium mt-0.5">
-                    {EDUCATION_DATA.institution} • {EDUCATION_DATA.university}
-                  </p>
+                {/* Degree & Institution with GTU Logo */}
+                <div className="flex items-center gap-3.5 sm:gap-4 pt-0.5">
+                  <div className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 rounded-xl bg-white/95 p-1.5 border border-zinc-700/60 shadow-md flex items-center justify-center overflow-hidden">
+                    <Image
+                      src="/images/gtu-logo.png"
+                      alt="Gujarat Technological University (GTU) Logo"
+                      width={48}
+                      height={56}
+                      className="object-contain w-full h-full"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight group-hover:text-[#3B82F6] transition-colors">
+                      {EDUCATION_DATA.degree}
+                    </h3>
+                    <p className="text-sm text-zinc-300 font-medium mt-0.5">
+                      {EDUCATION_DATA.institution} • Gujarat Technological University ({EDUCATION_DATA.university})
+                    </p>
+                  </div>
                 </div>
 
                 {/* Concise 1-sentence description */}

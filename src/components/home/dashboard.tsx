@@ -58,16 +58,6 @@ export default function Dashboard() {
     setScratchGif(nextGif);
   };
 
-  useEffect(() => {
-    // Preload all GIF stickers into browser cache for instant lag-free switching
-    if (typeof window !== "undefined" && data.scratchGifs) {
-      data.scratchGifs.forEach((url) => {
-        const img = new window.Image();
-        img.src = url;
-      });
-    }
-  }, []);
-
   const handleScratchComplete = () => {
     // Keep revealed meme visible
   };
@@ -189,6 +179,7 @@ export default function Dashboard() {
                     alt="Scratch to reveal meme"
                     width={200}
                     height={140}
+                    loading="lazy"
                     className="max-h-28 sm:max-h-32 w-auto object-contain rounded-lg select-none"
                     unoptimized
                   />

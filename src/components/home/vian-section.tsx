@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { SpotlightGlow } from "@/components/ui/spotlight-glow";
 import { playTapSound } from "@/lib/sound";
@@ -8,6 +8,27 @@ import { TiltCard } from "@/components/ui/tilt-card";
 import { Magnetic } from "@/components/ui/magnetic";
 
 export default function VianSection() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
   const handleOpenVian = () => {
     playTapSound("chime");
     window.dispatchEvent(new CustomEvent("openVianFresh"));
@@ -36,10 +57,11 @@ export default function VianSection() {
         >
           <SpotlightGlow color="rgba(34, 211, 238, 0.18)" size={600} />
 
-          {/* Cinematic Video Layer */}
+          {/* Cinematic Video Layer - lazy loads & plays only near viewport */}
           <video
+            ref={videoRef}
             src="/developer-typing.mp4"
-            autoPlay
+            preload="none"
             loop
             muted
             playsInline

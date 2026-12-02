@@ -108,33 +108,18 @@ export default function RootLayout({
             <Navbar navItems={data.nav} />
             <CommandPalette posts={palettePosts} />
             
-            {/* Responsive Minecraft Atmosphere Background (Desktop & Mobile) - Mobile Viewport Locked */}
-            <div 
-              className="fixed top-0 left-0 w-full h-full h-[100lvh] min-h-screen pointer-events-none select-none overflow-hidden -z-10"
-              style={{
-                transform: "translate3d(0, 0, 0)",
-                WebkitTransform: "translate3d(0, 0, 0)",
-                willChange: "transform",
-                backfaceVisibility: "hidden",
-                WebkitBackfaceVisibility: "hidden",
-              }}
-            >
-              {/* Desktop View */}
-              <Image
-                src="/images/minecraft-desktop.jpg"
-                alt="Minecraft Atmosphere Desktop"
-                fill
-                priority
-                className="hidden md:block object-cover object-center opacity-65 sm:opacity-75 scale-100"
-              />
-              {/* Mobile View */}
-              <Image
-                src="/images/minecraft-mobile.jpg"
-                alt="Minecraft Atmosphere Mobile"
-                fill
-                priority
-                className="block md:hidden object-cover object-center opacity-60 scale-100"
-              />
+            {/* Responsive Minecraft Atmosphere Background (Desktop & Mobile) - Locked to 100lvh without scroll shift */}
+            <div className="mobile-locked-bg" aria-hidden="true">
+              <picture className="block w-full h-full">
+                <source media="(min-width: 768px)" srcSet="/images/minecraft-desktop.jpg" />
+                <img
+                  src="/images/minecraft-mobile.jpg"
+                  alt=""
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover object-center opacity-60 md:opacity-75"
+                />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/70 to-black/85 pointer-events-none" />
             </div>
 
@@ -146,7 +131,6 @@ export default function RootLayout({
               height={0}
               className="z-1 blur-3xl opacity-[0.08] dark:opacity-[0.08] absolute max-w-5xl top-0 left-1/2 transform -translate-x-1/2 -translate-y-5/9 w-full pointer-events-none select-none"
               aria-hidden="true"
-              priority
             />
             <SmoothScroll>
               {children}

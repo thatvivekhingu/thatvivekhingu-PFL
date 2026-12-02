@@ -242,7 +242,6 @@ export const Footer = () => {
                     alt="Vivek Hingu Manga Tankobon Volume 01"
                     fill
                     sizes="(max-width: 640px) 260px, (max-width: 768px) 280px, 300px"
-                    priority
                     className="object-cover object-center w-full h-full"
                   />
 
@@ -382,7 +381,6 @@ export const Footer = () => {
                     alt="Vivek Hingu Manga Back Cover"
                     fill
                     sizes="(max-width: 640px) 260px, (max-width: 768px) 280px, 300px"
-                    priority
                     className="object-cover object-center w-full h-full scale-[1.10] origin-center"
                   />
 

@@ -216,16 +216,19 @@ export function Globe({
     window.addEventListener("resize", onResize);
     onResize();
 
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
     const globe = createGlobe(canvasRef.current!, {
       ...globeConfig,
-      width: width * 2,
-      height: width * 2,
+      devicePixelRatio: isMobile ? 1 : globeConfig.devicePixelRatio,
+      mapSamples: isMobile ? 10000 : globeConfig.mapSamples,
+      width: width * (isMobile ? 1.25 : 2),
+      height: width * (isMobile ? 1.25 : 2),
       onRender: (state) => {
         if (!isVisible) return;
         if (!pointerInteracting.current) phi += 0.005;
         state.phi = phi + rs.get();
-        state.width = width * 2;
-        state.height = width * 2;
+        state.width = width * (isMobile ? 1.25 : 2);
+        state.height = width * (isMobile ? 1.25 : 2);
         currentPhi = state.phi;
       },
     } as COBEOptions);

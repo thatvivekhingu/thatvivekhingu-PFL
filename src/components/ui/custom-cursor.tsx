@@ -19,6 +19,11 @@ export function CustomCursor() {
   }, []);
 
   useEffect(() => {
+    // Skip custom cursor loop on touch / mobile devices
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      return;
+    }
+
     let mouseX = 0;
     let mouseY = 0;
     let lastMouseX = 0;
