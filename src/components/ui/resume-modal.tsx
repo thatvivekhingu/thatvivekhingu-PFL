@@ -55,79 +55,75 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
   const skillsData = [
     {
-      category: "Frontend",
-      skills: ["Next.js (React Framework)", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "Lenis (Smooth Scrolling)"],
+      category: "Programming & Core Concepts",
+      skills: ["Python", "Java", "C", "Machine Learning", "Deep Learning", "NLP", "Computer Vision", "Pose Estimation", "Classification", "Regression", "Feature Engineering", "Model Evaluation"],
       color: "from-cyan-500/20 to-blue-500/20 border-cyan-500/30 text-cyan-400",
     },
     {
-      category: "3D & Visual Effects",
-      skills: ["Three.js", "React Three Fiber", "WebGL", "Lottie", "CSS Animations"],
+      category: "Frameworks & Libraries",
+      skills: ["Scikit-learn", "TensorFlow", "PyTorch", "NumPy", "Pandas", "Matplotlib", "OpenCV", "MediaPipe", "Streamlit", "LangChain", "LangGraph"],
+      color: "from-blue-500/20 to-indigo-500/20 border-blue-500/30 text-blue-400",
+    },
+    {
+      category: "Generative AI & Voice",
+      skills: ["OpenAI API", "Gemini API", "Grok API", "Groq API (Llama 3.3)", "RAG", "LLM", "Prompt Engineering", "Embeddings", "Vector Databases", "gTTS (Voice AI)"],
       color: "from-purple-500/20 to-pink-500/20 border-purple-500/30 text-purple-400",
     },
     {
-      category: "AI Integration",
-      skills: ["Groq API", "Llama Models", "OpenAI API / Gemini API", "Agno Framework", "LangChain", "RAG Architecture"],
-      color: "from-amber-500/20 to-orange-500/20 border-amber-500/30 text-amber-500 dark:text-amber-400",
-    },
-    {
-      category: "Backend & Database",
-      skills: ["Python", "FastAPI", "Node.js", "PostgreSQL", "MongoDB", "Supabase"],
+      category: "Databases, Tools & Platforms",
+      skills: ["SQL", "SQLite", "MongoDB", "PostgreSQL", "Git", "GitHub", "VS Code", "Jupyter Notebook", "WebRTC", "Streamlit Cloud"],
       color: "from-emerald-500/20 to-teal-500/20 border-emerald-500/30 text-emerald-400",
-    },
-    {
-      category: "Tools & Deployment",
-      skills: ["Git & GitHub", "Vercel", "Docker", "VS Code", "Postman", "Figma"],
-      color: "from-blue-500/20 to-indigo-500/20 border-blue-500/30 text-blue-400",
     },
   ];
 
   const projects = [
     {
-      title: "AI Startup Success Predictor",
-      tech: ["Python", "FastAPI", "React", "Scikit-learn", "SQLite", "Tailwind CSS"],
+      title: "AI Based Gym Coach",
+      tech: ["Python", "Streamlit", "WebRTC", "MediaPipe", "OpenCV", "Groq (Llama 3.3 70B)", "gTTS"],
       points: [
-        "Developed an AI-powered platform that predicts startup success using Machine Learning classification models.",
-        "Implemented authentication, analytics dashboard, CSV-based bulk prediction, and business intelligence features.",
-        "Built REST APIs using FastAPI and integrated an interactive React dashboard for real-time insights.",
-        "Evaluated multiple ML models, including Random Forest and Extra Trees, to improve prediction accuracy.",
+        "Problem: Home workouts have no instant form feedback, so bad posture goes unnoticed.",
+        "Built: Real-time coach using MediaPipe's 33 3D landmarks and joint-angle rules for rep counting and wrong-form detection across 10 exercises, plus a Groq + gTTS voice pipeline.",
+        "Result: 93-100% pose detection on squats, push-ups, curls and lunges (180-frame clips) at 59-71 ms per frame; shoulder press weakest at 61%.",
+        "Impact: Webcam-only live coaching, deployed on Streamlit Cloud.",
+      ],
+      link: "https://github.com/thatvivekhingu/Ai-Based-Gym-Coach",
+      liveUrl: "https://ai-based-gym-coach-v1.streamlit.app/",
+    },
+    {
+      title: "AI Startup Success Predictor",
+      tech: ["Python", "Scikit-learn", "FastAPI", "React", "SQLAlchemy", "JWT", "Docker"],
+      points: [
+        "Problem: Founders and investors lack a data-driven way to judge early-stage startup success.",
+        "Built: Trained on 66,368 Crunchbase records with engineered features; compared Logistic Regression, Random Forest and Gradient Boosting.",
+        "Result: Gradient Boosting reached ROC-AUC 83.1%, accuracy 74.9% and recall 80.4% (Acquired/IPO vs Closed).",
+        "Impact: Delivered as a FastAPI + React app with JWT auth, prediction history and feature-importance insights.",
       ],
       link: "https://github.com/thatvivekhingu/Ai_Startup_Success_Predictor",
     },
     {
-      title: "BharatBhasha AI",
-      tech: ["Grok API", "HTML", "CSS", "JavaScript", "Node.js", "Express.js", "NLP"],
+      title: "Bharat Bhasha AI",
+      tech: ["Node.js", "Express", "Groq (Llama 3.3 70B)", "RAG", "JavaScript", "Vercel"],
       points: [
-        "Developed an AI-powered multilingual communication platform supporting text and voice interactions across multiple Indian languages.",
-        "Integrated Grok API to generate context-aware multilingual responses using NLP, improving communication accessibility.",
-        "Built a scalable backend using Node.js and Express.js to support real-time AI-powered conversations.",
+        "Problem: Most AI assistants serve English first, leaving regional-language speakers underserved.",
+        "Built: 10-language assistant (Hindi, Gujarati, Tamil, etc.) with speech-to-text, voice-call mode and web-search augmentation.",
+        "RAG: Added retrieval over source documents (chunking, embeddings, vector search); evaluated with RAGAS faithfulness and answer relevancy on a hand-built question set.",
+        "Impact: Voice-first access to AI in regional languages, live on Vercel.",
       ],
-      link: "https://github.com/thatvivekhingu/Bharat-Bhasha-Ai-2.0",
-    },
-    {
-      title: "Reverse Recipe Engine with Local Flavor",
-      tech: ["Python", "Flask", "Gemini API", "HTML", "CSS", "JavaScript", "Unsplash API"],
-      points: [
-        "Developed an AI-powered application that generates regional recipes from user-provided ingredients.",
-        "Integrated Gemini API with prompt engineering to deliver personalized recipe recommendations and cooking instructions.",
-        "Leveraged the Unsplash API to enhance recipe visualization and improve overall user experience.",
-        "Achieved Top 10 Finalist recognition at AIT Hackathon 2K25 among competing teams.",
-      ],
-      link: "https://github.com/thatvivekhingu/Recipe-Recommender-system-",
+      link: "https://github.com/thatvivekhingu/Bharat_Bhasha_Ai",
     },
   ];
 
   const achievements = [
-    { title: "2nd Place", desc: "Flinders University AI Competition, Ahmedabad — AUD 300 Cash Prize" },
-    { title: "Top 10 Finalist", desc: "AIT Hackathon 2K25 (Reverse Recipe Engine)" },
-    { title: "1st Prize", desc: "Robo Soccer Competition — Autonomous Robotic Solution" },
+    { title: "2nd Place", desc: "Flinders University AI Competition, Ahmedabad (AUD 300 prize)" },
+    { title: "Top 10 Finalist", desc: "AIT Hackathon 2K25" },
+    { title: "1st Place", desc: "Robo Soccer Competition" },
     { title: "Google Cloud Arcade Champion 2025", desc: "Cloud Computing & Generative AI Challenges" },
   ];
 
   const certs = [
-    { title: "Machine Learning Certification (Elite)", issuer: "NPTEL", date: "2026" },
-    { title: "Build a Retrieval-Augmented Generation (RAG) Chatbot", issuer: "LetsUpgrade", date: "2025" },
-    { title: "Data Analysis with Python Professional Certification", issuer: "freeCodeCamp", date: "2025" },
-    { title: "Python for Data Science, AI & Development", issuer: "IBM SkillsBuild", date: "2025" },
+    { title: "ML (Elite)", issuer: "NPTEL", date: "2026" },
+    { title: "Data Analysis with Python", issuer: "freeCodeCamp", date: "2025" },
+    { title: "Python for Data Science & AI", issuer: "IBM", date: "2025" },
   ];
 
   return (
@@ -230,7 +226,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               {/* Summary & Contact */}
               <div className="p-4 sm:p-6 rounded-2xl border border-cyan-500/20 bg-cyan-950/10 space-y-3">
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  AI/ML Engineering student with expertise in Python, Machine Learning, FastAPI, React, and Generative AI. Experienced in building end-to-end AI applications powered by LLMs, RAG, and NLP, with a strong focus on scalable backend systems and practical real-world solutions.
+                  AI/ML Engineering student with expertise in Python, Machine Learning, Deep Learning, Computer Vision and Generative AI. Experienced in building end-to-end AI applications powered by LLMs, RAG, NLP and real-time pose estimation, with a strong focus on scalable backend systems and practical real-world solutions.
                 </p>
                 <div className="flex flex-wrap gap-2 text-xs">
                   <button
@@ -315,12 +311,20 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <div className="space-y-3">
                   {projects.map((proj) => (
                     <div key={proj.title} className="p-4 rounded-xl border border-border/60 bg-background/60 space-y-2">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <h4 className="text-sm font-bold text-foreground">{proj.title}</h4>
-                        <a href={proj.link} target="_blank" rel="noopener noreferrer" className="text-xs text-cyan-400 hover:underline flex items-center gap-1">
-                          <span>GitHub</span>
-                          <IconExternalLink className="h-3 w-3" />
-                        </a>
+                        <div className="flex items-center gap-2.5 shrink-0">
+                          {proj.liveUrl && (
+                            <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-emerald-400 hover:underline flex items-center gap-1">
+                              <span>Live Demo</span>
+                              <IconExternalLink className="h-3 w-3" />
+                            </a>
+                          )}
+                          <a href={proj.link} target="_blank" rel="noopener noreferrer" className="text-xs text-cyan-400 hover:underline flex items-center gap-1">
+                            <span>GitHub</span>
+                            <IconExternalLink className="h-3 w-3" />
+                          </a>
+                        </div>
                       </div>
                       <div className="flex flex-wrap gap-1">
                         {proj.tech.map((t) => (

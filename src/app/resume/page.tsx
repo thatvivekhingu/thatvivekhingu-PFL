@@ -47,93 +47,90 @@ export default function ResumePage() {
 
   const skillsData = [
     {
-      category: "Machine Learning & Data Science",
-      skills: ["Machine Learning", "Scikit-learn", "Data Science", "NumPy", "Pandas", "EDA", "Data Preprocessing", "Model Evaluation"],
+      category: "Programming & Core Concepts",
+      skills: ["Python", "Java", "C", "Machine Learning", "Deep Learning", "NLP", "Computer Vision", "Pose Estimation", "Classification", "Regression", "Feature Engineering", "Model Evaluation"],
       accent: "text-cyan-400 border-cyan-500/30 bg-cyan-950/20",
     },
     {
-      category: "Generative AI & NLP",
-      skills: ["Generative AI", "Large Language Models (LLMs)", "RAG Architecture", "Prompt Engineering", "NLP", "Grok API", "Gemini API"],
-      accent: "text-purple-400 border-purple-500/30 bg-purple-950/20",
-    },
-    {
-      category: "Backend & Systems",
-      skills: ["Python", "FastAPI", "Flask", "Node.js", "Express.js", "REST APIs", "SQLite", "PostgreSQL", "Database Design"],
-      accent: "text-emerald-400 border-emerald-500/30 bg-emerald-950/20",
-    },
-    {
-      category: "Frontend & Full Stack",
-      skills: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML5", "CSS3", "Framer Motion"],
+      category: "Frameworks & Libraries",
+      skills: ["Scikit-learn", "TensorFlow", "PyTorch", "NumPy", "Pandas", "Matplotlib", "OpenCV", "MediaPipe", "Streamlit", "LangChain", "LangGraph"],
       accent: "text-blue-400 border-blue-500/30 bg-blue-950/20",
     },
     {
-      category: "Developer Tools & Cloud",
-      skills: ["Git", "GitHub", "Docker", "VS Code", "Postman", "Vercel", "Google Cloud", "Linux CLI"],
-      accent: "text-amber-400 border-amber-500/30 bg-amber-950/20",
+      category: "Generative AI & Voice",
+      skills: ["OpenAI API", "Gemini API", "Grok API", "Groq API (Llama 3.3)", "RAG", "LLM", "Prompt Engineering", "Embeddings", "Vector Databases", "gTTS (Voice AI)"],
+      accent: "text-purple-400 border-purple-500/30 bg-purple-950/20",
+    },
+    {
+      category: "Databases, Tools & Platforms",
+      skills: ["SQL", "SQLite", "MongoDB", "PostgreSQL", "Git", "GitHub", "VS Code", "Jupyter Notebook", "WebRTC", "Streamlit Cloud"],
+      accent: "text-emerald-400 border-emerald-500/30 bg-emerald-950/20",
     },
   ];
 
   const projects = [
     {
-      title: "AI Startup Success Predictor",
-      tech: ["Python", "FastAPI", "React", "Scikit-learn", "SQLite", "Tailwind CSS"],
+      title: "AI Based Gym Coach",
+      tech: ["Python", "Streamlit", "WebRTC", "MediaPipe", "OpenCV", "Groq (Llama 3.3 70B)", "gTTS"],
       points: [
-        "Developed an AI-powered platform that predicts startup success using Machine Learning classification models.",
-        "Implemented authentication, analytics dashboard, CSV-based bulk prediction, and business intelligence features.",
-        "Built REST APIs using FastAPI and integrated an interactive React dashboard for real-time predictions and insights.",
-        "Evaluated multiple ML algorithms, including Random Forest and Extra Trees, to optimize predictive performance.",
+        "Problem: Home workouts have no instant form feedback, so bad posture goes unnoticed.",
+        "Built: Real-time coach using MediaPipe's 33 3D landmarks and joint-angle rules for rep counting and wrong-form detection across 10 exercises, plus a Groq + gTTS voice pipeline.",
+        "Result: 93-100% pose detection on squats, push-ups, curls and lunges (180-frame clips) at 59-71 ms per frame; shoulder press weakest at 61%.",
+        "Impact: Webcam-only live coaching, deployed on Streamlit Cloud.",
+      ],
+      link: "https://github.com/thatvivekhingu/Ai-Based-Gym-Coach",
+      liveUrl: "https://ai-based-gym-coach-v1.streamlit.app/",
+      badge: "COMPUTER VISION & VOICE AI",
+    },
+    {
+      title: "AI Startup Success Predictor",
+      tech: ["Python", "Scikit-learn", "FastAPI", "React", "SQLAlchemy", "JWT", "Docker"],
+      points: [
+        "Problem: Founders and investors lack a data-driven way to judge early-stage startup success.",
+        "Built: Trained on 66,368 Crunchbase records with engineered features; compared Logistic Regression, Random Forest and Gradient Boosting.",
+        "Result: Gradient Boosting reached ROC-AUC 83.1%, accuracy 74.9% and recall 80.4% (Acquired/IPO vs Closed).",
+        "Impact: Delivered as a FastAPI + React app with JWT auth, prediction history and feature-importance insights.",
       ],
       link: "https://github.com/thatvivekhingu/Ai_Startup_Success_Predictor",
-      badge: "FEATURED AI/ML",
+      badge: "PREDICTIVE ML",
     },
     {
-      title: "BharatBhasha AI",
-      tech: ["Grok API", "HTML", "CSS", "JavaScript", "NLP", "Node.js", "Express.js"],
+      title: "Bharat Bhasha AI",
+      tech: ["Node.js", "Express", "Groq (Llama 3.3 70B)", "RAG", "JavaScript", "Vercel"],
       points: [
-        "Developed an AI-powered multilingual communication platform supporting text and voice interactions across multiple Indian languages.",
-        "Integrated Grok API to generate context-aware multilingual responses using NLP prompt orchestration, boosting accessibility.",
-        "Built a scalable backend using Node.js and Express.js to support low-latency real-time AI-powered conversations.",
+        "Problem: Most AI assistants serve English first, leaving regional-language speakers underserved.",
+        "Built: 10-language assistant (Hindi, Gujarati, Tamil, etc.) with speech-to-text, voice-call mode and web-search augmentation.",
+        "RAG: Added retrieval over source documents (chunking, embeddings, vector search); evaluated with RAGAS faithfulness and answer relevancy on a hand-built question set.",
+        "Impact: Voice-first access to AI in regional languages, live on Vercel.",
       ],
-      link: "https://github.com/thatvivekhingu/Bharat-Bhasha-Ai-2.0",
-      badge: "VOICE & TEXT AI",
-    },
-    {
-      title: "Reverse Recipe Engine with Local Flavor",
-      tech: ["Python", "Flask", "Gemini API", "HTML", "CSS", "JavaScript", "Unsplash API"],
-      points: [
-        "Developed an AI-powered application that synthesizes regional recipes directly from user-provided pantry ingredients.",
-        "Integrated Gemini API with advanced prompt engineering to deliver personalized recipe recommendations and cooking instructions.",
-        "Leveraged Unsplash API to dynamically present visual culinary representations, improving user engagement.",
-        "Earned Top 10 Finalist honors at AIT Hackathon 2K25 among hundreds of participating engineering teams.",
-      ],
-      link: "https://github.com/thatvivekhingu/Recipe-Recommender-system-",
-      badge: "TOP 10 HACKATHON",
+      link: "https://github.com/thatvivekhingu/Bharat_Bhasha_Ai",
+      badge: "VOICE & RAG AI",
     },
   ];
 
   const achievements = [
     {
-      title: "Flinders University AI Hackathon",
-      metric: "🥈 2nd Place | AUD 300 Cash Prize",
-      desc: "Ranked 2nd in the prestigious International AI Hackathon hosted by Flinders University for innovative generative AI implementation.",
+      title: "Flinders University AI Competition",
+      metric: "🥈 2nd Place | AUD 300 Prize",
+      desc: "Ranked 2nd Place in the Flinders University AI Competition in Ahmedabad (AUD 300 prize).",
       date: "2026",
     },
     {
       title: "Google Cloud Arcade Champion 2025",
       metric: "🏆 Champion Milestone",
-      desc: "Achieved Champion status in Google Cloud Arcade 2025 for hands-on cloud AI, infrastructure, and DevOps architecture labs.",
+      desc: "Achieved Google Cloud Arcade Champion 2025 status across cloud & AI architecture labs.",
       date: "2025",
     },
     {
-      title: "Top 10 Finalist – AIT Hackathon 2K25",
+      title: "AIT Hackathon 2K25",
       metric: "🏅 Top 10 Finalist",
-      desc: "Recognized as Top 10 finalist out of hundreds of competing engineering teams with the Reverse Recipe Engine.",
+      desc: "Selected as Top 10 Finalist at AIT Hackathon 2K25 among competing engineering teams.",
       date: "2025",
     },
     {
       title: "Robo Soccer Competition",
-      metric: "🥇 1st Prize Winner",
-      desc: "Awarded First Prize in the high-stakes autonomous robotics and hardware engineering tournament.",
+      metric: "🥇 1st Place Winner",
+      desc: "Awarded 1st Place in the Robo Soccer autonomous robotics competition.",
       date: "2024",
     },
   ];
@@ -146,20 +143,14 @@ export default function ResumePage() {
       skills: "Supervised Learning, Regression, Classification, Model Evaluation",
     },
     {
-      title: "Build RAG Chatbot with Python",
-      issuer: "LetsUpgrade",
-      date: "2025",
-      skills: "RAG Architecture, Vector DBs, LLM Orchestration, Prompt Engineering",
-    },
-    {
       title: "Data Analysis with Python",
       issuer: "freeCodeCamp",
       date: "2025",
       skills: "Python, Pandas, NumPy, Data Preprocessing, Exploratory Data Analysis",
     },
     {
-      title: "Python for Data Science, AI & Dev",
-      issuer: "IBM SkillsBuild",
+      title: "Python for Data Science & AI",
+      issuer: "IBM",
       date: "2025",
       skills: "Python Programming, Data Structures, Data Visualization, AI Foundations",
     },
@@ -267,7 +258,7 @@ export default function ResumePage() {
                   </p>
 
                   <p className="text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed font-sans">
-                    Aspiring AI &amp; Machine Learning Engineer with a strong foundation in Python, Machine Learning, Data Science, and Generative AI. Proven experience building full-stack intelligent systems, RAG pipelines, and ML classification architectures.
+                    AI/ML Engineering student with expertise in Python, Machine Learning, Deep Learning, Computer Vision and Generative AI. Experienced in building end-to-end AI applications powered by LLMs, RAG, NLP and real-time pose estimation, with a strong focus on scalable backend systems and practical real-world solutions.
                   </p>
                 </div>
 
@@ -290,13 +281,13 @@ export default function ResumePage() {
                   </a>
 
                   <a
-                    href="https://linkedin.com/in/thatvivekhingu"
+                    href="https://linkedin.com/in/vivekhingu"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/15 bg-black/60 hover:bg-white/10 transition-colors text-zinc-300 hover:text-white"
                   >
                     <IconBrandLinkedin className="h-4 w-4 text-blue-400" />
-                    <span>linkedin.com/in/thatvivekhingu</span>
+                    <span>linkedin.com/in/vivekhingu</span>
                   </a>
 
                   <a
@@ -331,7 +322,7 @@ export default function ResumePage() {
                     Bachelor of Engineering — Information Technology
                   </p>
                   <p className="text-xs text-zinc-400 font-sans leading-relaxed">
-                    Core Coursework: Machine Learning, Artificial Intelligence, Data Science, Probability &amp; Statistics, Linear Algebra, Data Structures &amp; Algorithms, DBMS, Python Programming
+                    Relevant Coursework: Machine Learning, AI, Data Science, DBMS, Computer Networks, Operating Systems
                   </p>
                 </div>
                 <div className="flex sm:flex-col items-start sm:items-end gap-1.5 shrink-0">
@@ -418,16 +409,30 @@ export default function ResumePage() {
                           {proj.title}
                         </h3>
                       </div>
-                      <a
-                        href={proj.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => playTapSound("pop")}
-                        className="inline-flex items-center gap-1 text-xs font-mono font-bold text-cyan-400 hover:text-cyan-300 hover:underline shrink-0"
-                      >
-                        <span>GITHUB REPOSITORY</span>
-                        <IconExternalLink className="h-3.5 w-3.5" />
-                      </a>
+                      <div className="flex items-center gap-3 shrink-0">
+                        {proj.liveUrl && (
+                          <a
+                            href={proj.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => playTapSound("pop")}
+                            className="inline-flex items-center gap-1 text-xs font-mono font-bold text-emerald-400 hover:text-emerald-300 hover:underline shrink-0"
+                          >
+                            <span>LIVE DEMO</span>
+                            <IconExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                        <a
+                          href={proj.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => playTapSound("pop")}
+                          className="inline-flex items-center gap-1 text-xs font-mono font-bold text-cyan-400 hover:text-cyan-300 hover:underline shrink-0"
+                        >
+                          <span>GITHUB REPOSITORY</span>
+                          <IconExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
                     </div>
 
                     <div className="flex flex-wrap gap-1.5 pt-1">

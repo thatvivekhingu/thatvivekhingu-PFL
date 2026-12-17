@@ -5,7 +5,6 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { data } from "@/data/data";
-import Image from "next/image";
 import { Analytics } from "@vercel/analytics/next";
 import { CommandPalette } from "@/components/command-palette/command-palette";
 import { getAllPosts } from "@/lib/blog";
@@ -97,7 +96,7 @@ export default function RootLayout({
     <ViewTransitions>
       <html lang="en" className="dark" suppressHydrationWarning>
         <body
-          className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} ${notoSansGujarati.variable} ${anekGujarati.variable} ${anton.variable} antialiased relative bg-black text-white selection:bg-blue-500/30 selection:text-white`}
+          className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} ${notoSansGujarati.variable} ${anekGujarati.variable} ${anton.variable} antialiased relative bg-transparent text-white selection:bg-blue-500/30 selection:text-white`}
         >
           <script
             dangerouslySetInnerHTML={{
@@ -105,29 +104,22 @@ export default function RootLayout({
             }}
           />
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-            <Navbar navItems={data.nav} />
-            <CommandPalette posts={palettePosts} />
-            
-            {/* AI/ML Engineering & Editorial Dark Background (Desktop & Mobile) - Locked to 100lvh, zero image weight */}
+            {/* AI/ML Engineering & Editorial Dark Background (Desktop & Mobile) - Fixed at z-0 below z-10 content */}
             <div className="mobile-locked-bg" aria-hidden="true">
               <div className="portfolio-bg-aurora" />
               <div className="portfolio-bg-grid" />
               <div className="portfolio-bg-vignette" />
             </div>
 
-            <Image
-              src="/layout/background-ellipse3.svg"
-              alt=""
-              fill={false}
-              width={0}
-              height={0}
-              className="z-1 blur-3xl opacity-[0.08] dark:opacity-[0.08] absolute max-w-5xl top-0 left-1/2 transform -translate-x-1/2 -translate-y-5/9 w-full pointer-events-none select-none"
-              aria-hidden="true"
-            />
-            <SmoothScroll>
-              {children}
-            </SmoothScroll>
-            <Footer />
+            <Navbar navItems={data.nav} />
+            <CommandPalette posts={palettePosts} />
+
+            <div className="relative z-10">
+              <SmoothScroll>
+                {children}
+              </SmoothScroll>
+              <Footer />
+            </div>
             <VianAssistant />
             <CanvasCursorTrail />
           </ThemeProvider>
