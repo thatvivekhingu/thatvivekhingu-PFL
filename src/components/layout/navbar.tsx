@@ -1,5 +1,5 @@
 "use client";
-import React, { JSX, useState } from "react";
+import React, { JSX, useEffect, useState } from "react";
 import {
   motion,
   AnimatePresence,
@@ -9,6 +9,7 @@ import {
 import { cn } from "@/lib/utils";
 import { ModeToggle } from "../theme-toggle";
 import { useTransitionRouter } from "next-view-transitions";
+import { usePathname } from "next/navigation";
 import { CommandPaletteButton } from "../command-palette/command-palette-button";
 import { IconBrandGithub, IconStar } from "@tabler/icons-react";
 import { useGitHubStars } from "@/hooks/useGitHubStars";
@@ -36,7 +37,31 @@ export const Navbar = ({
   const stars = starsData?.stars ?? 0;
   const { scrollY } = useScroll();
   const [visible, setVisible] = useState(true);
+  const [introFinished, setIntroFinished] = useState(false);
   const router = useTransitionRouter();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const checkIntro = () => {
+      if (pathname !== "/") {
+        setIntroFinished(true);
+        return;
+      }
+      try {
+        if (sessionStorage.getItem("hasSeenIntro") === "true") {
+          setIntroFinished(true);
+          return;
+        }
+      } catch {}
+      setIntroFinished(false);
+    };
+
+    checkIntro();
+
+    const onIntroComplete = () => setIntroFinished(true);
+    window.addEventListener("introComplete", onIntroComplete);
+    return () => window.removeEventListener("introComplete", onIntroComplete);
+  }, [pathname]);
 
   useMotionValueEvent(scrollY, "change", (current) => {
 
@@ -82,10 +107,10 @@ export const Navbar = ({
 
   return (
     <AnimatePresence mode="wait">
-      {visible && (
+      {introFinished && visible && (
         <motion.div
           initial={{
-            opacity: 1,
+            opacity: 0,
             y: -100,
           }}
           animate={{

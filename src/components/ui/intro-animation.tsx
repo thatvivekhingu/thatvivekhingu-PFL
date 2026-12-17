@@ -26,6 +26,7 @@ export function IntroAnimation() {
         if (hasSeen === "true") {
           setShouldShow(false);
           setIsComplete(true);
+          window.dispatchEvent(new Event("introComplete"));
           return;
         }
       }
@@ -52,8 +53,12 @@ export function IntroAnimation() {
     try {
       if (typeof window !== "undefined") {
         sessionStorage.setItem("hasSeenIntro", "true");
+        document.documentElement.classList.add("has-seen-intro");
       }
     } catch {}
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("introComplete"));
+    }
     setIsComplete(true);
     setShouldShow(false);
   }, []);

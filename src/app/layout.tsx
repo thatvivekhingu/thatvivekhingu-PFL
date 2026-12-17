@@ -104,10 +104,9 @@ export default function RootLayout({
             }}
           />
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-            {/* AI/ML Engineering & Editorial Dark Background (Desktop & Mobile) - Fixed at z-0 below z-10 content */}
+            {/* Simple Dark Grey + Soft Light Glow Background (Desktop & Mobile) - Fixed at z-0 below z-10 content */}
             <div className="mobile-locked-bg" aria-hidden="true">
               <div className="portfolio-bg-aurora" />
-              <div className="portfolio-bg-grid" />
               <div className="portfolio-bg-vignette" />
             </div>
 
