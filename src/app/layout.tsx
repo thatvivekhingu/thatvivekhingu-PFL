@@ -108,19 +108,11 @@ export default function RootLayout({
             <Navbar navItems={data.nav} />
             <CommandPalette posts={palettePosts} />
             
-            {/* Responsive Minecraft Atmosphere Background (Desktop & Mobile) - Locked to 100lvh without scroll shift */}
+            {/* AI/ML Engineering & Editorial Dark Background (Desktop & Mobile) - Locked to 100lvh, zero image weight */}
             <div className="mobile-locked-bg" aria-hidden="true">
-              <picture className="block w-full h-full">
-                <source media="(min-width: 768px)" srcSet="/images/minecraft-desktop.jpg" />
-                <img
-                  src="/images/minecraft-mobile.jpg"
-                  alt=""
-                  fetchPriority="high"
-                  decoding="async"
-                  className="w-full h-full object-cover object-center opacity-60 md:opacity-75"
-                />
-              </picture>
-              <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/70 to-black/85 pointer-events-none" />
+              <div className="portfolio-bg-aurora" />
+              <div className="portfolio-bg-grid" />
+              <div className="portfolio-bg-vignette" />
             </div>
 
             <Image

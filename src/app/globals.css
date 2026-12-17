@@ -127,6 +127,35 @@ body {
   overflow: hidden;
   z-index: -10;
   contain: strict;
+  background-color: #05070b;
+}
+
+.portfolio-bg-aurora {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 50% at 50% -5%, rgba(59, 130, 246, 0.22), rgba(34, 211, 238, 0.08) 42%, transparent 72%),
+    radial-gradient(circle 520px at 12% 48%, rgba(59, 130, 246, 0.09), transparent 70%),
+    radial-gradient(circle 540px at 88% 72%, rgba(200, 138, 85, 0.08), transparent 72%),
+    radial-gradient(ellipse 90% 60% at 50% 105%, rgba(30, 58, 138, 0.14), transparent 70%);
+}
+
+.portfolio-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 1px 1px, rgba(96, 165, 250, 0.22) 1px, transparent 0);
+  background-size: 48px 48px, 48px 48px, 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 28%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 78% at 50% 28%, #000 30%, transparent 100%);
+}
+
+.portfolio-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 100% 90% at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.72) 100%);
 }
 
 button,

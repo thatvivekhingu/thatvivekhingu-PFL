@@ -116,11 +116,11 @@ export default function Hero() {
                 {/* Photo with clean neutral border */}
                 <div className="relative h-36 w-36 sm:h-44 sm:w-44 md:h-52 md:w-52 lg:h-56 lg:w-56 rounded-full overflow-hidden border-2 border-white/20 shadow-2xl bg-slate-950 z-20">
                   <Image
-                    src="/avatars/vivek.jpg"
+                    src="/avatars/vivek-hero.jpg"
                     alt="Vivek Hingu"
                     fill
                     sizes="(max-width: 640px) 144px, (max-width: 768px) 176px, (max-width: 1024px) 208px, 224px"
-                    className="object-cover group-hover:scale-108 transition-transform duration-500"
+                    className="object-cover object-center group-hover:scale-108 transition-transform duration-500"
                     priority
                   />
                 </div>
