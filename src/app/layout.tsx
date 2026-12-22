@@ -12,6 +12,7 @@ import { ViewTransitions } from "next-view-transitions";
 import { VianAssistant } from "@/components/vian/VianAssistant";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { CanvasCursorTrail } from "@/components/ui/canvas-cursor-trail";
+import { WinterSnowBackground } from "@/components/ui/winter-snow-background";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -104,9 +105,11 @@ export default function RootLayout({
             }}
           />
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-            {/* Simple Dark Grey + Soft Light Glow Background (Desktop & Mobile) - Fixed at z-0 below z-10 content */}
+            {/* Winter Midnight Sky + Frost Glow + Falling Snow Background (Desktop & Mobile) - Fixed at z-0 below z-10 content */}
             <div className="mobile-locked-bg" aria-hidden="true">
               <div className="portfolio-bg-aurora" />
+              <div className="portfolio-bg-frost-mist" />
+              <WinterSnowBackground />
               <div className="portfolio-bg-vignette" />
             </div>
 
