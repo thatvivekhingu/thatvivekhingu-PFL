@@ -113,8 +113,8 @@ export default function Hero() {
                   </div>
                 </div>
 
-                {/* Photo with clean neutral border */}
-                <div className="relative h-36 w-36 sm:h-44 sm:w-44 md:h-52 md:w-52 lg:h-56 lg:w-56 rounded-full overflow-hidden border-2 border-white/20 shadow-2xl bg-slate-950 z-20">
+                {/* Photo with LinkedIn #OPENTOWORK frame */}
+                <div className="relative h-36 w-36 sm:h-44 sm:w-44 md:h-52 md:w-52 lg:h-56 lg:w-56 rounded-full overflow-hidden border-2 border-white/25 shadow-2xl bg-slate-950 z-20">
                   <Image
                     src="/avatars/vivek-hero.jpg"
                     alt="Vivek Hingu"
@@ -123,6 +123,61 @@ export default function Hero() {
                     className="object-cover object-center group-hover:scale-108 transition-transform duration-500"
                     priority
                   />
+
+                  {/* LinkedIn #OPENTOWORK Curved Frame Overlay */}
+                  <svg
+                    viewBox="0 0 200 200"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full z-10 select-none"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="linkedin-otw-grad"
+                        x1="8%"
+                        y1="38%"
+                        x2="90%"
+                        y2="70%"
+                      >
+                        <stop offset="0%" stopColor="#01754F" stopOpacity="0" />
+                        <stop offset="18%" stopColor="#01754F" stopOpacity="0.94" />
+                        <stop offset="65%" stopColor="#057642" stopOpacity="0.96" />
+                        <stop offset="86%" stopColor="#01754F" stopOpacity="0.65" />
+                        <stop offset="100%" stopColor="#01754F" stopOpacity="0" />
+                      </linearGradient>
+                      <path
+                        id="linkedin-otw-text-path"
+                        d="M 10.2 75.9 A 93 93 0 0 0 184.3 139.3"
+                      />
+                    </defs>
+
+                    <path
+                      d="M 15.0 77.2 A 88 88 0 0 0 179.8 137.2"
+                      fill="none"
+                      stroke="url(#linkedin-otw-grad)"
+                      strokeWidth="25"
+                      strokeLinecap="round"
+                    />
+
+                    <text
+                      fill="#FFFFFF"
+                      fontSize="14.5"
+                      fontWeight="800"
+                      letterSpacing="1.1"
+                      style={{
+                        fontFamily:
+                          "var(--font-geist-sans), system-ui, -apple-system, sans-serif",
+                        filter: "drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45))",
+                      }}
+                    >
+                      <textPath
+                        href="#linkedin-otw-text-path"
+                        startOffset="48%"
+                        textAnchor="middle"
+                      >
+                        #OPENTOWORK
+                      </textPath>
+                    </text>
+                  </svg>
                 </div>
                 {/* Verified AI Pulse Indicator */}
                 <div className="absolute bottom-1 right-1 sm:bottom-2 sm:right-2 md:bottom-2.5 md:right-2.5 flex items-center justify-center h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8 rounded-full bg-slate-950 border-2 border-white/30 shadow-md z-30">
