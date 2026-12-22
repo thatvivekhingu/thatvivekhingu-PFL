@@ -105,11 +105,12 @@ export default function RootLayout({
             }}
           />
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-            {/* Winter Midnight Sky + Frost Glow + Falling Snow Background (Desktop & Mobile) - Fixed at z-0 below z-10 content */}
+            {/* Moonlit Winter Night + Natural Depth-of-Field Snowfall Background (Desktop & Mobile) - Fixed at z-0 below z-10 content */}
             <div className="mobile-locked-bg" aria-hidden="true">
               <div className="portfolio-bg-aurora" />
               <div className="portfolio-bg-frost-mist" />
               <WinterSnowBackground />
+              <div className="portfolio-bg-grain" />
               <div className="portfolio-bg-vignette" />
             </div>
 

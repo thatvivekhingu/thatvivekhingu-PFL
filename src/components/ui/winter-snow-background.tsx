@@ -8,73 +8,59 @@ interface Snowflake {
   radius: number;
   layer: 0 | 1 | 2;
   speedY: number;
-  baseSpeedX: number;
+  driftOffset: number;
   swayAmp: number;
   swayFreq: number;
   swayPhase: number;
-  opacity: number;
-  rotation: number;
-  rotationSpeed: number;
-  isCrystal: boolean;
-  tint: "white" | "ice";
+  baseOpacity: number;
   vx: number;
   vy: number;
 }
 
-function createGlowSprite(size: number, rgb: string): HTMLCanvasElement {
+/**
+ * Creates a soft matte snow particle sprite (no hard glowing halo)
+ * for natural mid-ground snowflakes.
+ */
+function createSoftSnowSprite(size: number): HTMLCanvasElement {
   const sprite = document.createElement("canvas");
   sprite.width = size;
   sprite.height = size;
-  const sCtx = sprite.getContext("2d");
-  if (!sCtx) return sprite;
+  const ctx = sprite.getContext("2d");
+  if (!ctx) return sprite;
 
   const half = size / 2;
-  const grad = sCtx.createRadialGradient(half, half, 0, half, half, half);
-  grad.addColorStop(0, `rgba(${rgb}, 1)`);
-  grad.addColorStop(0.35, `rgba(${rgb}, 0.72)`);
-  grad.addColorStop(0.7, `rgba(${rgb}, 0.18)`);
-  grad.addColorStop(1, `rgba(${rgb}, 0)`);
+  const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
+  grad.addColorStop(0, "rgba(236, 242, 248, 0.95)");
+  grad.addColorStop(0.42, "rgba(226, 234, 244, 0.65)");
+  grad.addColorStop(0.75, "rgba(210, 222, 235, 0.16)");
+  grad.addColorStop(1, "rgba(210, 222, 235, 0)");
 
-  sCtx.fillStyle = grad;
-  sCtx.fillRect(0, 0, size, size);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
   return sprite;
 }
 
-function drawCrystalFlake(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  radius: number,
-  rotation: number,
-  opacity: number,
-  tint: "white" | "ice"
-) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rotation);
-  ctx.strokeStyle =
-    tint === "ice"
-      ? `rgba(186, 230, 253, ${opacity})`
-      : `rgba(248, 250, 252, ${opacity})`;
-  ctx.lineWidth = Math.max(0.8, radius * 0.2);
-  ctx.lineCap = "round";
+/**
+ * Creates an out-of-focus camera bokeh snow puff for foreground flakes
+ * close to the lens.
+ */
+function createBokehSprite(size: number): HTMLCanvasElement {
+  const sprite = document.createElement("canvas");
+  sprite.width = size;
+  sprite.height = size;
+  const ctx = sprite.getContext("2d");
+  if (!ctx) return sprite;
 
-  for (let i = 0; i < 3; i++) {
-    const angle = (i * Math.PI) / 3;
-    const cos = Math.cos(angle);
-    const sin = Math.sin(angle);
-    ctx.beginPath();
-    ctx.moveTo(-cos * radius, -sin * radius);
-    ctx.lineTo(cos * radius, sin * radius);
-    ctx.stroke();
-  }
+  const half = size / 2;
+  const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
+  grad.addColorStop(0, "rgba(232, 240, 248, 0.65)");
+  grad.addColorStop(0.35, "rgba(224, 234, 245, 0.45)");
+  grad.addColorStop(0.7, "rgba(208, 220, 234, 0.14)");
+  grad.addColorStop(1, "rgba(208, 220, 234, 0)");
 
-  // Subtle core sparkle
-  ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, opacity + 0.15)})`;
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * 0.22, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  return sprite;
 }
 
 export function WinterSnowBackground() {
@@ -97,8 +83,8 @@ export function WinterSnowBackground() {
     let animationId = 0;
     let lastTime = performance.now();
 
-    const whiteSprite = createGlowSprite(32, "248, 250, 252");
-    const iceSprite = createGlowSprite(32, "186, 230, 253");
+    const midSprite = createSoftSnowSprite(24);
+    const bokehSprite = createBokehSprite(48);
 
     const mouse = {
       x: -9999,
@@ -111,7 +97,7 @@ export function WinterSnowBackground() {
     const getFlakeCount = (w: number) => {
       if (w < 640) return 68;
       if (w < 1024) return 105;
-      return 150;
+      return 145;
     };
 
     const createFlake = (
@@ -120,49 +106,46 @@ export function WinterSnowBackground() {
       randomY = true
     ): Snowflake => {
       const roll = Math.random();
-      const layer: 0 | 1 | 2 = roll < 0.48 ? 0 : roll < 0.84 ? 1 : 2;
+      // 45% far dust, 40% mid snowflakes, 15% near-lens soft bokeh
+      const layer: 0 | 1 | 2 = roll < 0.45 ? 0 : roll < 0.85 ? 1 : 2;
 
       const radius =
         layer === 0
-          ? 0.8 + Math.random() * 0.8
+          ? 0.55 + Math.random() * 0.65
           : layer === 1
-          ? 1.7 + Math.random() * 1.3
-          : 3.1 + Math.random() * 1.9;
+          ? 1.4 + Math.random() * 1.35
+          : 5.2 + Math.random() * 4.8;
 
       const speedY =
         layer === 0
-          ? 0.28 + Math.random() * 0.28
+          ? 0.22 + Math.random() * 0.24
           : layer === 1
-          ? 0.62 + Math.random() * 0.5
-          : 1.15 + Math.random() * 0.72;
+          ? 0.54 + Math.random() * 0.46
+          : 1.15 + Math.random() * 0.7;
 
-      const opacity =
+      const baseOpacity =
         layer === 0
-          ? 0.26 + Math.random() * 0.24
+          ? 0.16 + Math.random() * 0.18
           : layer === 1
-          ? 0.44 + Math.random() * 0.3
-          : 0.58 + Math.random() * 0.3;
+          ? 0.3 + Math.random() * 0.26
+          : 0.08 + Math.random() * 0.11;
 
       return {
         x: Math.random() * w,
-        y: randomY ? Math.random() * h : -12 - Math.random() * 30,
+        y: randomY ? Math.random() * h : -18 - Math.random() * 32,
         radius,
         layer,
         speedY,
-        baseSpeedX: (Math.random() - 0.38) * 0.22,
+        driftOffset: (Math.random() - 0.5) * 0.16,
         swayAmp:
           layer === 0
-            ? 0.12 + Math.random() * 0.18
+            ? 0.08 + Math.random() * 0.12
             : layer === 1
-            ? 0.25 + Math.random() * 0.32
-            : 0.4 + Math.random() * 0.45,
-        swayFreq: 0.0008 + Math.random() * 0.0014,
+            ? 0.18 + Math.random() * 0.24
+            : 0.3 + Math.random() * 0.35,
+        swayFreq: 0.00055 + Math.random() * 0.00095,
         swayPhase: Math.random() * Math.PI * 2,
-        opacity,
-        rotation: Math.random() * Math.PI * 2,
-        rotationSpeed: (Math.random() - 0.5) * 0.018,
-        isCrystal: layer === 2 && Math.random() < 0.38,
-        tint: Math.random() < 0.32 ? "ice" : "white",
+        baseOpacity,
         vx: 0,
         vy: 0,
       };
@@ -208,71 +191,109 @@ export function WinterSnowBackground() {
     const drawFrame = (now: number, dt: number) => {
       ctx.clearRect(0, 0, width, height);
 
-      // Gentle ambient winter breeze shifting over time
-      const globalWind = Math.sin(now * 0.00028) * 0.24 + 0.08;
+      // Non-repeating organic winter wind gusts (two incommensurate waves)
+      const windGust =
+        Math.sin(now * 0.00017) * 0.26 +
+        Math.sin(now * 0.00043 + 1.4) * 0.14 +
+        0.1;
+
+      // Soft moonlight source position (upper-left / center-left sky)
+      const lightX = width * 0.34;
+      const lightY = height * 0.06;
+      const lightRange = Math.max(width, height) * 0.68;
 
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
+        const depthScale = 0.48 + f.layer * 0.42;
+
+        // Spatial air turbulence + gentle flutter
+        const turbulence =
+          Math.sin(now * f.swayFreq + f.y * 0.0075 + f.swayPhase) * f.swayAmp;
+
+        const stepX = f.driftOffset + windGust * depthScale + turbulence + f.vx;
+        const stepY = f.speedY + f.vy;
 
         if (!prefersReducedMotion) {
-          // Subtle air current from desktop pointer movement
+          // Gentle pointer air wake on desktop
           if (!isCoarsePointer && mouse.active) {
             const dx = f.x - mouse.x;
             const dy = f.y - mouse.y;
             const distSq = dx * dx + dy * dy;
-            const maxR = 135;
+            const maxR = 125;
             if (distSq < maxR * maxR && distSq > 1) {
               const dist = Math.sqrt(distSq);
-              const strength = (1 - dist / maxR) * (0.35 + f.layer * 0.22);
-              f.vx += (dx / dist) * strength * 0.28 + mouse.vx * strength * 0.04;
-              f.vy += (dy / dist) * strength * 0.16 + mouse.vy * strength * 0.02;
+              const falloff = 1 - dist / maxR;
+              const influence = falloff * (0.14 + f.layer * 0.12);
+              f.vx += (dx / dist) * influence * 0.14 + mouse.vx * influence * 0.025;
+              f.vy += (dy / dist) * influence * 0.08 + mouse.vy * influence * 0.015;
             }
           }
 
           f.vx *= 0.94;
           f.vy *= 0.94;
 
-          const sway =
-            Math.sin(now * f.swayFreq + f.swayPhase) * f.swayAmp;
+          f.x += stepX * dt;
+          f.y += stepY * dt;
 
-          f.x += (f.baseSpeedX + globalWind * (0.6 + f.layer * 0.35) + sway + f.vx) * dt;
-          f.y += (f.speedY + f.vy) * dt;
-          f.rotation += f.rotationSpeed * dt;
+          // Wrap horizontally smoothly
+          if (f.x > width + 24) f.x = -24;
+          else if (f.x < -24) f.x = width + 24;
 
-          // Wrap horizontally
-          if (f.x > width + 16) f.x = -16;
-          else if (f.x < -16) f.x = width + 16;
-
-          // Respawn at top when passing bottom
-          if (f.y > height + 18) {
-            f.y = -12 - Math.random() * 18;
+          // Respawn above top edge
+          if (f.y > height + 24) {
+            f.y = -16 - Math.random() * 24;
             f.x = Math.random() * width;
             f.vx = 0;
             f.vy = 0;
           }
         }
 
-        if (f.isCrystal) {
-          drawCrystalFlake(
-            ctx,
-            f.x,
-            f.y,
-            f.radius * 1.15,
-            f.rotation,
-            f.opacity,
-            f.tint
-          );
+        // Subtle atmospheric moonlight illumination: flakes in the upper moonlit cone
+        // catch slightly more pale light than flakes in lower ambient shadow.
+        const ldx = f.x - lightX;
+        const ldy = f.y - lightY;
+        const lightDist = Math.sqrt(ldx * ldx + ldy * ldy);
+        const lightFactor = Math.max(0, 1 - lightDist / lightRange);
+        const litOpacity = Math.min(
+          0.78,
+          f.baseOpacity + lightFactor * (f.layer === 2 ? 0.06 : 0.16)
+        );
+
+        if (f.layer === 0) {
+          // Crisp tiny distant snow dust
+          ctx.globalAlpha = litOpacity;
+          ctx.fillStyle = "#d5e0ec";
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (f.layer === 1) {
+          // Mid-ground matte snowflake with subtle wind-direction stretch
+          const size = f.radius * 2.5;
+          const speed = Math.sqrt(stepX * stepX + stepY * stepY);
+          const stretchY = Math.min(1.38, 1 + speed * 0.12);
+          const angle = Math.atan2(stepY, stepX) - Math.PI / 2;
+
+          ctx.save();
+          ctx.globalAlpha = litOpacity;
+          ctx.translate(f.x, f.y);
+          ctx.rotate(angle);
+          ctx.scale(0.95, stretchY);
+          ctx.drawImage(midSprite, -size / 2, -size / 2, size, size);
+          ctx.restore();
         } else {
-          const sprite = f.tint === "ice" ? iceSprite : whiteSprite;
-          const drawSize = f.radius * (f.layer === 2 ? 3.2 : 2.6);
-          ctx.globalAlpha = f.opacity;
-          ctx.drawImage(
-            sprite,
-            f.x - drawSize / 2,
-            f.y - drawSize / 2,
-            drawSize,
-            drawSize
-          );
+          // Foreground out-of-focus DSLR bokeh puff with gentle motion elongation
+          const size = f.radius * 2.6;
+          const speed = Math.sqrt(stepX * stepX + stepY * stepY);
+          const stretchY = Math.min(1.45, 1 + speed * 0.14);
+          const angle = Math.atan2(stepY, stepX) - Math.PI / 2;
+
+          ctx.save();
+          ctx.globalAlpha = litOpacity;
+          ctx.translate(f.x, f.y);
+          ctx.rotate(angle);
+          ctx.scale(0.96, stretchY);
+          ctx.drawImage(bokehSprite, -size / 2, -size / 2, size, size);
+          ctx.restore();
         }
       }
 
@@ -296,8 +317,8 @@ export function WinterSnowBackground() {
 
     const onMouseMove = (e: MouseEvent) => {
       if (mouse.active) {
-        mouse.vx = e.clientX - mouse.x;
-        mouse.vy = e.clientY - mouse.y;
+        mouse.vx = Math.max(-18, Math.min(18, e.clientX - mouse.x));
+        mouse.vy = Math.max(-18, Math.min(18, e.clientY - mouse.y));
       }
       mouse.x = e.clientX;
       mouse.y = e.clientY;
