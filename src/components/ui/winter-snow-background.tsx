@@ -30,10 +30,10 @@ function createSoftSnowSprite(size: number): HTMLCanvasElement {
 
   const half = size / 2;
   const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
-  grad.addColorStop(0, "rgba(236, 242, 248, 0.95)");
-  grad.addColorStop(0.42, "rgba(226, 234, 244, 0.65)");
-  grad.addColorStop(0.75, "rgba(210, 222, 235, 0.16)");
-  grad.addColorStop(1, "rgba(210, 222, 235, 0)");
+  grad.addColorStop(0, "rgba(250, 250, 250, 0.95)");
+  grad.addColorStop(0.42, "rgba(244, 244, 245, 0.65)");
+  grad.addColorStop(0.75, "rgba(228, 228, 231, 0.16)");
+  grad.addColorStop(1, "rgba(228, 228, 231, 0)");
 
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -53,10 +53,10 @@ function createBokehSprite(size: number): HTMLCanvasElement {
 
   const half = size / 2;
   const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
-  grad.addColorStop(0, "rgba(232, 240, 248, 0.65)");
-  grad.addColorStop(0.35, "rgba(224, 234, 245, 0.45)");
-  grad.addColorStop(0.7, "rgba(208, 220, 234, 0.14)");
-  grad.addColorStop(1, "rgba(208, 220, 234, 0)");
+  grad.addColorStop(0, "rgba(250, 250, 250, 0.65)");
+  grad.addColorStop(0.35, "rgba(244, 244, 245, 0.45)");
+  grad.addColorStop(0.7, "rgba(228, 228, 231, 0.14)");
+  grad.addColorStop(1, "rgba(228, 228, 231, 0)");
 
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -262,7 +262,7 @@ export function WinterSnowBackground() {
         if (f.layer === 0) {
           // Crisp tiny distant snow dust
           ctx.globalAlpha = litOpacity;
-          ctx.fillStyle = "#d5e0ec";
+          ctx.fillStyle = "#e4e4e7";
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
           ctx.fill();

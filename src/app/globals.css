@@ -103,7 +103,7 @@ html {
   scroll-behavior: smooth;
   max-width: 100%;
   overflow-x: clip;
-  background-color: #080c12;
+  background-color: #111216;
 }
 
 body {
@@ -114,7 +114,7 @@ body {
   color: var(--foreground);
 }
 
-/* Viewport-locked moonlit winter night sky + subtle grain + ground mist */
+/* Viewport-locked neutral dark charcoal winter night sky + subtle grain + mist */
 .mobile-locked-bg {
   position: fixed;
   top: 0;
@@ -130,16 +130,16 @@ body {
   -webkit-transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background: linear-gradient(180deg, #080c12 0%, #0d131c 48%, #131b26 84%, #182230 100%);
+  background: linear-gradient(180deg, #0e0f13 0%, #121318 48%, #16181e 84%, #1a1c22 100%);
 }
 
 .portfolio-bg-aurora {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 48% at 34% -6%, rgba(218, 228, 240, 0.12), rgba(148, 163, 184, 0.04) 48%, transparent 76%),
-    radial-gradient(circle 620px at 80% 28%, rgba(148, 163, 184, 0.045), transparent 74%),
-    radial-gradient(ellipse 95% 38% at 50% 102%, rgba(203, 213, 225, 0.08), rgba(148, 163, 184, 0.025) 55%, transparent 78%);
+    radial-gradient(ellipse 68% 48% at 34% -6%, rgba(244, 244, 245, 0.09), rgba(161, 161, 170, 0.035) 48%, transparent 76%),
+    radial-gradient(circle 620px at 80% 28%, rgba(161, 161, 170, 0.035), transparent 74%),
+    radial-gradient(ellipse 95% 38% at 50% 102%, rgba(228, 228, 231, 0.065), rgba(161, 161, 170, 0.02) 55%, transparent 78%);
 }
 
 .portfolio-bg-frost-mist {
@@ -148,7 +148,7 @@ body {
   right: -12%;
   bottom: -6%;
   height: 22vh;
-  background: radial-gradient(ellipse 68% 100% at 50% 100%, rgba(210, 222, 236, 0.09) 0%, rgba(148, 163, 184, 0.03) 56%, transparent 82%);
+  background: radial-gradient(ellipse 68% 100% at 50% 100%, rgba(228, 228, 231, 0.07) 0%, rgba(161, 161, 170, 0.025) 56%, transparent 82%);
   filter: blur(22px);
 }
 
@@ -164,7 +164,7 @@ body {
 .portfolio-bg-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 108% 96% at 50% 42%, transparent 45%, rgba(4, 7, 12, 0.68) 100%);
+  background: radial-gradient(ellipse 108% 96% at 50% 42%, transparent 45%, rgba(6, 7, 9, 0.68) 100%);
 }
 
 button,
