@@ -155,21 +155,6 @@ body {
   background: radial-gradient(ellipse 108% 96% at 50% 45%, transparent 50%, rgba(8, 10, 16, 0.52) 100%);
 }
 
-@keyframes hpObjectFloat {
-  0%, 100% {
-    transform: translate3d(0px, 0px, 0) rotate(var(--hp-rot, 0deg)) scale(1);
-  }
-  25% {
-    transform: translate3d(var(--hp-dx, 10px), calc(var(--hp-dy, -16px) * 0.6), 0) rotate(calc(var(--hp-rot, 0deg) + var(--hp-tilt, 6deg))) scale(1.03);
-  }
-  50% {
-    transform: translate3d(calc(var(--hp-dx, 10px) * -0.4), var(--hp-dy, -16px), 0) rotate(calc(var(--hp-rot, 0deg) - var(--hp-tilt, 6deg) * 0.7)) scale(0.98);
-  }
-  75% {
-    transform: translate3d(calc(var(--hp-dx, 10px) * -0.9), calc(var(--hp-dy, -16px) * 0.35), 0) rotate(calc(var(--hp-rot, 0deg) + var(--hp-tilt, 6deg) * 0.5)) scale(1.02);
-  }
-}
-
 @keyframes hpWingLeft {
   0%, 100% {
     transform: rotate(0deg);
@@ -213,12 +198,6 @@ body {
   }
 }
 
-.hp-float-object {
-  animation: hpObjectFloat var(--hp-dur, 5.2s) ease-in-out infinite;
-  animation-delay: var(--hp-delay, 0s);
-  will-change: transform;
-}
-
 .hp-wing-left {
   transform-origin: 46px 28px;
   animation: hpWingLeft 0.42s ease-in-out infinite;
@@ -247,7 +226,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hp-float-object,
   .hp-wing-left,
   .hp-wing-right,
   .hp-bubble-1,
