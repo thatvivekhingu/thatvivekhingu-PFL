@@ -120,7 +120,7 @@ export default function Hero() {
                     alt="Vivek Hingu"
                     fill
                     sizes="(max-width: 640px) 144px, (max-width: 768px) 176px, (max-width: 1024px) 208px, 224px"
-                    className="object-cover object-[50%_15%] scale-[1.03] group-hover:scale-110 transition-transform duration-500"
+                    className="object-cover object-center scale-[1.02] group-hover:scale-108 transition-transform duration-500"
                     priority
                   />
 

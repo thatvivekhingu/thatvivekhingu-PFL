@@ -12,7 +12,7 @@ import { ViewTransitions } from "next-view-transitions";
 import { VianAssistant } from "@/components/vian/VianAssistant";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { CanvasCursorTrail } from "@/components/ui/canvas-cursor-trail";
-import { WinterSnowBackground } from "@/components/ui/winter-snow-background";
+import { HarryPotterBackground } from "@/components/ui/harry-potter-background";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -105,11 +105,11 @@ export default function RootLayout({
             }}
           />
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-            {/* Moonlit Winter Night + Natural Depth-of-Field Snowfall Background (Desktop & Mobile) - Fixed at z-0 below z-10 content */}
+            {/* #2a1bed Harry Potter Enchanted Night + Floating Candles, Golden Snitch & Castle Background - Fixed at z-0 below z-10 content */}
             <div className="mobile-locked-bg" aria-hidden="true">
               <div className="portfolio-bg-aurora" />
               <div className="portfolio-bg-frost-mist" />
-              <WinterSnowBackground />
+              <HarryPotterBackground />
               <div className="portfolio-bg-grain" />
               <div className="portfolio-bg-vignette" />
             </div>
