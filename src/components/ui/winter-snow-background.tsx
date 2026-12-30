@@ -30,10 +30,10 @@ function createSoftSnowSprite(size: number): HTMLCanvasElement {
 
   const half = size / 2;
   const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
-  grad.addColorStop(0, "rgba(250, 250, 250, 0.95)");
-  grad.addColorStop(0.42, "rgba(244, 244, 245, 0.65)");
-  grad.addColorStop(0.75, "rgba(228, 228, 231, 0.16)");
-  grad.addColorStop(1, "rgba(228, 228, 231, 0)");
+  grad.addColorStop(0, "rgba(255, 255, 255, 0.98)");
+  grad.addColorStop(0.45, "rgba(240, 247, 255, 0.78)");
+  grad.addColorStop(0.76, "rgba(220, 236, 250, 0.26)");
+  grad.addColorStop(1, "rgba(220, 236, 250, 0)");
 
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -53,10 +53,10 @@ function createBokehSprite(size: number): HTMLCanvasElement {
 
   const half = size / 2;
   const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
-  grad.addColorStop(0, "rgba(250, 250, 250, 0.65)");
-  grad.addColorStop(0.35, "rgba(244, 244, 245, 0.45)");
-  grad.addColorStop(0.7, "rgba(228, 228, 231, 0.14)");
-  grad.addColorStop(1, "rgba(228, 228, 231, 0)");
+  grad.addColorStop(0, "rgba(255, 255, 255, 0.82)");
+  grad.addColorStop(0.38, "rgba(235, 245, 255, 0.56)");
+  grad.addColorStop(0.72, "rgba(215, 232, 248, 0.2)");
+  grad.addColorStop(1, "rgba(215, 232, 248, 0)");
 
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -95,9 +95,9 @@ export function WinterSnowBackground() {
     };
 
     const getFlakeCount = (w: number) => {
-      if (w < 640) return 68;
-      if (w < 1024) return 105;
-      return 145;
+      if (w < 640) return 95;
+      if (w < 1024) return 140;
+      return 195;
     };
 
     const createFlake = (
@@ -106,29 +106,29 @@ export function WinterSnowBackground() {
       randomY = true
     ): Snowflake => {
       const roll = Math.random();
-      // 45% far dust, 40% mid snowflakes, 15% near-lens soft bokeh
-      const layer: 0 | 1 | 2 = roll < 0.45 ? 0 : roll < 0.85 ? 1 : 2;
+      // 40% far dust, 42% mid snowflakes, 18% near-lens soft bokeh
+      const layer: 0 | 1 | 2 = roll < 0.4 ? 0 : roll < 0.82 ? 1 : 2;
 
       const radius =
         layer === 0
-          ? 0.55 + Math.random() * 0.65
+          ? 0.9 + Math.random() * 0.7
           : layer === 1
-          ? 1.4 + Math.random() * 1.35
-          : 5.2 + Math.random() * 4.8;
+          ? 2.0 + Math.random() * 1.5
+          : 5.5 + Math.random() * 4.2;
 
       const speedY =
         layer === 0
-          ? 0.22 + Math.random() * 0.24
+          ? 0.28 + Math.random() * 0.26
           : layer === 1
-          ? 0.54 + Math.random() * 0.46
-          : 1.15 + Math.random() * 0.7;
+          ? 0.62 + Math.random() * 0.5
+          : 1.2 + Math.random() * 0.72;
 
       const baseOpacity =
         layer === 0
-          ? 0.16 + Math.random() * 0.18
+          ? 0.36 + Math.random() * 0.22
           : layer === 1
-          ? 0.3 + Math.random() * 0.26
-          : 0.08 + Math.random() * 0.11;
+          ? 0.58 + Math.random() * 0.27
+          : 0.22 + Math.random() * 0.16;
 
       return {
         x: Math.random() * w,
@@ -255,14 +255,14 @@ export function WinterSnowBackground() {
         const lightDist = Math.sqrt(ldx * ldx + ldy * ldy);
         const lightFactor = Math.max(0, 1 - lightDist / lightRange);
         const litOpacity = Math.min(
-          0.78,
-          f.baseOpacity + lightFactor * (f.layer === 2 ? 0.06 : 0.16)
+          0.95,
+          f.baseOpacity + lightFactor * (f.layer === 2 ? 0.12 : 0.18)
         );
 
         if (f.layer === 0) {
           // Crisp tiny distant snow dust
           ctx.globalAlpha = litOpacity;
-          ctx.fillStyle = "#e4e4e7";
+          ctx.fillStyle = "#eef6ff";
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
           ctx.fill();

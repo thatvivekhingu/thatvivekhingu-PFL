@@ -114,13 +114,13 @@ export default function Hero() {
                 </div>
 
                 {/* Photo with LinkedIn #OPENTOWORK frame */}
-                <div className="relative h-36 w-36 sm:h-44 sm:w-44 md:h-52 md:w-52 lg:h-56 lg:w-56 rounded-full overflow-hidden border-2 border-white/25 shadow-2xl bg-slate-950 z-20">
+                <div className="relative h-36 w-36 sm:h-44 sm:w-44 md:h-52 md:w-52 lg:h-56 lg:w-56 rounded-full overflow-hidden border-2 border-white/25 shadow-2xl bg-[#f5efe6] z-20">
                   <Image
-                    src="/avatars/vivek-hero.jpg"
+                    src="/avatars/vivek-hero-dp.jpg"
                     alt="Vivek Hingu"
                     fill
                     sizes="(max-width: 640px) 144px, (max-width: 768px) 176px, (max-width: 1024px) 208px, 224px"
-                    className="object-cover object-center group-hover:scale-108 transition-transform duration-500"
+                    className="object-cover object-[50%_15%] scale-[1.03] group-hover:scale-110 transition-transform duration-500"
                     priority
                   />
 
@@ -178,10 +178,6 @@ export default function Hero() {
                       </textPath>
                     </text>
                   </svg>
-                </div>
-                {/* Verified AI Pulse Indicator */}
-                <div className="absolute bottom-1 right-1 sm:bottom-2 sm:right-2 md:bottom-2.5 md:right-2.5 flex items-center justify-center h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8 rounded-full bg-slate-950 border-2 border-white/30 shadow-md z-30">
-                  <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-400 animate-pulse" />
                 </div>
               </div>
 
