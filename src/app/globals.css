@@ -155,6 +155,26 @@ body {
   background: radial-gradient(ellipse 108% 96% at 50% 45%, transparent 50%, rgba(8, 10, 16, 0.52) 100%);
 }
 
+@keyframes hpObjectFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--hp-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--hp-rot, 0deg) + 3.5deg));
+  }
+}
+
+.hp-float-object {
+  animation: hpObjectFloat var(--hp-dur, 7.5s) ease-in-out infinite;
+  animation-delay: var(--hp-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-float-object {
+    animation: none;
+  }
+}
+
 button,
 a,
 [role="button"] {
