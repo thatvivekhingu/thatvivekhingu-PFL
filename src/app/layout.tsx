@@ -105,7 +105,7 @@ export default function RootLayout({
             }}
           />
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-            {/* #2a1bed Harry Potter Enchanted Night + Floating Candles, Golden Snitch & Castle Background - Fixed at z-0 below z-10 content */}
+            {/* Dark Black Harry Potter Enchanted Night + Luminous Floating Candles, Golden Snitch & Castle Background - Fixed at z-0 below z-10 content */}
             <div className="mobile-locked-bg" aria-hidden="true">
               <div className="portfolio-bg-aurora" />
               <div className="portfolio-bg-frost-mist" />

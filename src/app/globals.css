@@ -103,7 +103,7 @@ html {
   scroll-behavior: smooth;
   max-width: 100%;
   overflow-x: clip;
-  background-color: #2a1bed;
+  background-color: #000000;
 }
 
 body {
@@ -133,7 +133,7 @@ body {
   }
 }
 
-/* Viewport-locked #2a1bed Harry Potter enchanted wizarding night background */
+/* Viewport-locked dark black Harry Potter enchanted night background with luminous golden/moonlit accents */
 .mobile-locked-bg {
   position: fixed;
   top: 0;
@@ -149,33 +149,33 @@ body {
   -webkit-transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background-color: #2a1bed;
-  background: linear-gradient(180deg, #1d12b5 0%, #2a1bed 45%, #2517d9 82%, #170e96 100%);
+  background-color: #000000;
+  background: radial-gradient(ellipse 120% 90% at 50% 40%, #060810 0%, #020306 58%, #000000 100%);
 }
 
 .portfolio-bg-aurora {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 48% at 32% -4%, rgba(253, 224, 71, 0.10), rgba(167, 139, 250, 0.08) 48%, transparent 76%),
-    radial-gradient(circle 580px at 82% 24%, rgba(196, 181, 253, 0.14), transparent 72%),
-    radial-gradient(ellipse 92% 40% at 50% 102%, rgba(251, 191, 36, 0.10), rgba(99, 102, 241, 0.08) 55%, transparent 78%);
+    radial-gradient(ellipse 64% 44% at 32% -4%, rgba(251, 191, 36, 0.085), rgba(245, 158, 11, 0.025) 48%, transparent 76%),
+    radial-gradient(circle 540px at 82% 20%, rgba(191, 219, 254, 0.07), rgba(147, 197, 253, 0.02) 52%, transparent 74%),
+    radial-gradient(ellipse 80% 34% at 52% 100%, rgba(251, 191, 36, 0.08), rgba(217, 119, 6, 0.025) 54%, transparent 78%);
 }
 
 .portfolio-bg-frost-mist {
   position: absolute;
   left: -12%;
   right: -12%;
-  bottom: -6%;
+  bottom: -4%;
   height: 22vh;
-  background: radial-gradient(ellipse 68% 100% at 50% 100%, rgba(18, 10, 106, 0.42) 0%, rgba(42, 27, 237, 0.12) 56%, transparent 82%);
+  background: radial-gradient(ellipse 62% 100% at 50% 100%, rgba(253, 224, 71, 0.07) 0%, rgba(147, 197, 253, 0.03) 48%, transparent 80%);
   filter: blur(22px);
 }
 
 .portfolio-bg-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.032;
+  opacity: 0.028;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
   mix-blend-mode: overlay;
@@ -184,7 +184,7 @@ body {
 .portfolio-bg-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 108% 96% at 50% 42%, transparent 48%, rgba(12, 6, 72, 0.48) 100%);
+  background: radial-gradient(ellipse 106% 94% at 50% 45%, transparent 46%, rgba(0, 0, 0, 0.72) 100%);
 }
 
 button,
