@@ -157,20 +157,103 @@ body {
 
 @keyframes hpObjectFloat {
   0%, 100% {
-    transform: translateY(0px) rotate(var(--hp-rot, 0deg));
+    transform: translate3d(0px, 0px, 0) rotate(var(--hp-rot, 0deg)) scale(1);
+  }
+  25% {
+    transform: translate3d(var(--hp-dx, 10px), calc(var(--hp-dy, -16px) * 0.6), 0) rotate(calc(var(--hp-rot, 0deg) + var(--hp-tilt, 6deg))) scale(1.03);
   }
   50% {
-    transform: translateY(-10px) rotate(calc(var(--hp-rot, 0deg) + 3.5deg));
+    transform: translate3d(calc(var(--hp-dx, 10px) * -0.4), var(--hp-dy, -16px), 0) rotate(calc(var(--hp-rot, 0deg) - var(--hp-tilt, 6deg) * 0.7)) scale(0.98);
+  }
+  75% {
+    transform: translate3d(calc(var(--hp-dx, 10px) * -0.9), calc(var(--hp-dy, -16px) * 0.35), 0) rotate(calc(var(--hp-rot, 0deg) + var(--hp-tilt, 6deg) * 0.5)) scale(1.02);
+  }
+}
+
+@keyframes hpWingLeft {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes hpWingRight {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes hpBubbleRise {
+  0% {
+    transform: translateY(8px) scale(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-12px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes hpSpellPulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
   }
 }
 
 .hp-float-object {
-  animation: hpObjectFloat var(--hp-dur, 7.5s) ease-in-out infinite;
+  animation: hpObjectFloat var(--hp-dur, 5.2s) ease-in-out infinite;
   animation-delay: var(--hp-delay, 0s);
+  will-change: transform;
+}
+
+.hp-wing-left {
+  transform-origin: 46px 28px;
+  animation: hpWingLeft 0.42s ease-in-out infinite;
+}
+
+.hp-wing-right {
+  transform-origin: 74px 28px;
+  animation: hpWingRight 0.42s ease-in-out infinite;
+}
+
+.hp-bubble-1 {
+  animation: hpBubbleRise 2.2s ease-out infinite;
+}
+
+.hp-bubble-2 {
+  animation: hpBubbleRise 2.7s ease-out infinite 0.7s;
+}
+
+.hp-bubble-3 {
+  animation: hpBubbleRise 2.4s ease-out infinite 1.3s;
+}
+
+.hp-spell-pulse {
+  transform-origin: 30px 24px;
+  animation: hpSpellPulse 1.7s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hp-float-object {
+  .hp-float-object,
+  .hp-wing-left,
+  .hp-wing-right,
+  .hp-bubble-1,
+  .hp-bubble-2,
+  .hp-bubble-3,
+  .hp-spell-pulse {
     animation: none;
   }
 }

@@ -8,6 +8,8 @@ interface StarSpeck {
   ny: number;
   radius: number;
   alpha: number;
+  phase: number;
+  twinkleSpeed: number;
   tint: string;
 }
 
@@ -196,9 +198,19 @@ function drawFlyingWizard(
   };
 }
 
-function floatStyle(rot: string, dur: string, delay: string): CSSProperties {
+function floatStyle(
+  rot: string,
+  dx: string,
+  dy: string,
+  tilt: string,
+  dur: string,
+  delay: string
+): CSSProperties {
   return {
     "--hp-rot": rot,
+    "--hp-dx": dx,
+    "--hp-dy": dy,
+    "--hp-tilt": tilt,
     "--hp-dur": dur,
     "--hp-delay": delay,
   } as CSSProperties;
@@ -236,6 +248,8 @@ export function HarryPotterBackground() {
       ny: Math.random() * 0.88,
       radius: 0.45 + Math.random() * 0.85,
       alpha: 0.14 + Math.random() * 0.42,
+      phase: Math.random() * Math.PI * 2,
+      twinkleSpeed: 0.0014 + Math.random() * 0.0024,
       tint: tints[Math.floor(Math.random() * tints.length)],
     }));
 
@@ -268,7 +282,10 @@ export function HarryPotterBackground() {
         const x = s.nx * width;
         const y = s.ny * height;
         const horizonFade = Math.max(0, 1 - s.ny / 0.9);
-        const alpha = s.alpha * (0.35 + 0.65 * horizonFade);
+        const twinkle = prefersReducedMotion
+          ? 1
+          : 0.55 + 0.45 * Math.sin(now * s.twinkleSpeed + s.phase);
+        const alpha = s.alpha * (0.35 + 0.65 * horizonFade) * twinkle;
 
         ctx.fillStyle = `rgba(${s.tint}, ${alpha})`;
         ctx.beginPath();
@@ -440,8 +457,8 @@ export function HarryPotterBackground() {
         {/* 1. Hogwarts Acceptance Letter with Red Wax Seal (Top-Left) */}
         <svg
           viewBox="0 0 96 68"
-          className="hp-float-object absolute top-[11%] left-[4%] sm:left-[6%] w-14 sm:w-20 opacity-[0.34]"
-          style={floatStyle("-10deg", "7.8s", "-1.2s")}
+          className="hp-float-object absolute top-[11%] left-[4%] sm:left-[6%] w-14 sm:w-20 opacity-[0.36]"
+          style={floatStyle("-10deg", "12px", "-18px", "7deg", "4.8s", "-1.2s")}
         >
           <rect x="4" y="6" width="88" height="56" rx="5" fill="#fef3c7" stroke="#5c4033" strokeWidth="2.5" />
           <path d="M5 8 L48 39 L91 8" fill="none" stroke="#5c4033" strokeWidth="2.5" strokeLinejoin="round" />
@@ -450,14 +467,14 @@ export function HarryPotterBackground() {
           <circle cx="46" cy="37" r="2" fill="#fca5a5" opacity="0.65" />
         </svg>
 
-        {/* 2. Golden Snitch (Upper-Right) */}
+        {/* 2. Golden Snitch with Fluttering Wings (Upper-Right) */}
         <svg
           viewBox="0 0 120 56"
-          className="hp-float-object absolute top-[12%] right-[5%] sm:right-[8%] w-20 sm:w-28 opacity-[0.38]"
-          style={floatStyle("8deg", "6.4s", "-0.5s")}
+          className="hp-float-object absolute top-[12%] right-[5%] sm:right-[8%] w-20 sm:w-28 opacity-[0.4]"
+          style={floatStyle("8deg", "-14px", "-20px", "8deg", "4.1s", "-0.5s")}
         >
-          <path d="M46 28 Q26 8 6 12 Q16 24 30 28 Q18 32 10 36 Q28 38 46 31 Z" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.5" />
-          <path d="M74 28 Q94 8 114 12 Q104 24 90 28 Q102 32 110 36 Q92 38 74 31 Z" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.5" />
+          <path className="hp-wing-left" d="M46 28 Q26 8 6 12 Q16 24 30 28 Q18 32 10 36 Q28 38 46 31 Z" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.5" />
+          <path className="hp-wing-right" d="M74 28 Q94 8 114 12 Q104 24 90 28 Q102 32 110 36 Q92 38 74 31 Z" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.5" />
           <circle cx="60" cy="30" r="13" fill="#fbbf24" stroke="#78350f" strokeWidth="2" />
           <path d="M51 22 Q60 30 69 22 M51 38 Q60 30 69 38 M60 17 L60 43" fill="none" stroke="#92400e" strokeWidth="1.4" />
           <circle cx="56" cy="25" r="2.5" fill="#fef9c3" opacity="0.85" />
@@ -466,12 +483,10 @@ export function HarryPotterBackground() {
         {/* 3. Round Glasses & Lightning Scar (Upper-Mid Left, Desktop/Tablet) */}
         <svg
           viewBox="0 0 110 64"
-          className="hp-float-object hidden sm:block absolute top-[29%] left-[11%] w-20 opacity-[0.32]"
-          style={floatStyle("-6deg", "8.6s", "-3.1s")}
+          className="hp-float-object hidden sm:block absolute top-[29%] left-[11%] w-20 opacity-[0.34]"
+          style={floatStyle("-6deg", "10px", "-15px", "6deg", "5.4s", "-3.1s")}
         >
-          {/* Lightning bolt */}
           <polygon points="44,4 35,19 42,19 36,31 50,15 43,15" fill="#facc15" />
-          {/* Glasses */}
           <circle cx="30" cy="42" r="15" fill="rgba(224,242,254,0.22)" stroke="#1e293b" strokeWidth="3.5" />
           <circle cx="80" cy="42" r="15" fill="rgba(224,242,254,0.22)" stroke="#1e293b" strokeWidth="3.5" />
           <circle cx="30" cy="42" r="15" fill="none" stroke="#e2e8f0" strokeWidth="1.2" opacity="0.7" />
@@ -482,8 +497,8 @@ export function HarryPotterBackground() {
         {/* 4. Sorting Hat (Mid-Right) */}
         <svg
           viewBox="0 0 110 92"
-          className="hp-float-object absolute top-[34%] right-[3%] sm:right-[6%] w-16 sm:w-24 opacity-[0.34]"
-          style={floatStyle("9deg", "8.8s", "-2.2s")}
+          className="hp-float-object absolute top-[34%] right-[3%] sm:right-[6%] w-16 sm:w-24 opacity-[0.36]"
+          style={floatStyle("9deg", "-11px", "-16px", "7deg", "5.6s", "-2.2s")}
         >
           <path
             d="M10 74 Q55 86 100 74 Q82 62 72 56 L66 32 Q62 12 76 14 Q56 4 46 18 L34 55 Q22 63 10 74 Z"
@@ -500,14 +515,12 @@ export function HarryPotterBackground() {
         {/* 5. Bubbling Potion Cauldron (Mid-Left Lower) */}
         <svg
           viewBox="0 0 96 96"
-          className="hp-float-object absolute top-[56%] left-[3%] sm:left-[5%] w-16 sm:w-22 opacity-[0.34]"
-          style={floatStyle("-7deg", "7.4s", "-4.0s")}
+          className="hp-float-object absolute top-[56%] left-[3%] sm:left-[5%] w-16 sm:w-22 opacity-[0.36]"
+          style={floatStyle("-7deg", "11px", "-17px", "6deg", "4.9s", "-4.0s")}
         >
-          {/* Floating potion bubbles */}
-          <circle cx="40" cy="14" r="3.5" fill="#86efac" opacity="0.8" />
-          <circle cx="56" cy="10" r="2.5" fill="#bef264" opacity="0.85" />
-          <circle cx="49" cy="21" r="2" fill="#bbf7d0" opacity="0.75" />
-          {/* Cauldron legs & body */}
+          <circle className="hp-bubble-1" cx="40" cy="18" r="3.5" fill="#86efac" />
+          <circle className="hp-bubble-2" cx="56" cy="16" r="2.7" fill="#bef264" />
+          <circle className="hp-bubble-3" cx="49" cy="22" r="2.2" fill="#bbf7d0" />
           <path d="M28 76 L23 88 M68 76 L73 88" stroke="#1e1b2e" strokeWidth="4.5" strokeLinecap="round" />
           <path d="M20 40 C16 66, 26 82, 48 82 C70 82, 80 66, 76 40 Z" fill="#27243a" stroke="#0f0e1a" strokeWidth="2.5" />
           <ellipse cx="48" cy="38" rx="30" ry="7" fill="#3f3a59" stroke="#0f0e1a" strokeWidth="2.5" />
@@ -517,15 +530,12 @@ export function HarryPotterBackground() {
         {/* 6. Gryffindor Striped Scarf (Lower-Right) */}
         <svg
           viewBox="0 0 100 100"
-          className="hp-float-object absolute top-[62%] right-[4%] sm:right-[7%] w-16 sm:w-22 opacity-[0.34]"
-          style={floatStyle("11deg", "9.2s", "-1.8s")}
+          className="hp-float-object absolute top-[62%] right-[4%] sm:right-[7%] w-16 sm:w-22 opacity-[0.36]"
+          style={floatStyle("11deg", "-12px", "-18px", "7deg", "5.8s", "-1.8s")}
         >
-          {/* Hanging scarf tail */}
           <path d="M50 38 L78 82 L54 88 L30 42 Z" fill="#b91c1c" stroke="#7f1d1d" strokeWidth="2" />
           <path d="M40 54 L62 50 M46 66 L68 62 M52 77 L74 73" stroke="#fbbf24" strokeWidth="4.5" />
-          {/* Fringes */}
           <path d="M56 88 L59 95 M63 86 L66 93 M70 84 L73 91 M76 82 L79 89" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" />
-          {/* Collar loop */}
           <rect x="20" y="18" width="56" height="26" rx="9" fill="#b91c1c" stroke="#7f1d1d" strokeWidth="2.2" />
           <rect x="31" y="19" width="8" height="24" fill="#fbbf24" />
           <rect x="52" y="19" width="8" height="24" fill="#fbbf24" />
@@ -534,8 +544,8 @@ export function HarryPotterBackground() {
         {/* 7. Felix Felicis / Liquid Luck Vial (Upper-Mid Left) */}
         <svg
           viewBox="0 0 60 96"
-          className="hp-float-object hidden md:block absolute top-[43%] left-[9%] w-11 opacity-[0.34]"
-          style={floatStyle("-12deg", "6.8s", "-2.7s")}
+          className="hp-float-object hidden md:block absolute top-[43%] left-[9%] w-11 opacity-[0.36]"
+          style={floatStyle("-12deg", "13px", "-16px", "8deg", "4.5s", "-2.7s")}
         >
           <rect x="22" y="6" width="16" height="10" rx="2" fill="#a16207" stroke="#451a03" strokeWidth="2" />
           <rect x="20" y="15" width="20" height="7" rx="3" fill="#e0f2fe" stroke="#64748b" strokeWidth="1.5" />
@@ -547,21 +557,23 @@ export function HarryPotterBackground() {
         {/* 8. Glowing Magic Wand (Lower-Left) */}
         <svg
           viewBox="0 0 60 110"
-          className="hp-float-object hidden sm:block absolute bottom-[16%] left-[10%] w-11 opacity-[0.36]"
-          style={floatStyle("16deg", "7.0s", "-0.9s")}
+          className="hp-float-object hidden sm:block absolute bottom-[16%] left-[10%] w-11 opacity-[0.38]"
+          style={floatStyle("16deg", "12px", "-19px", "9deg", "4.4s", "-0.9s")}
         >
-          <circle cx="30" cy="24" r="14" fill="rgba(103, 232, 249, 0.25)" />
-          <circle cx="30" cy="24" r="7" fill="#67e8f9" opacity="0.8" />
-          <circle cx="20" cy="14" r="2" fill="#fef08a" />
-          <circle cx="42" cy="18" r="1.8" fill="#a5f3fc" />
+          <g className="hp-spell-pulse">
+            <circle cx="30" cy="24" r="14" fill="rgba(103, 232, 249, 0.25)" />
+            <circle cx="30" cy="24" r="7" fill="#67e8f9" opacity="0.85" />
+            <circle cx="20" cy="14" r="2" fill="#fef08a" />
+            <circle cx="42" cy="18" r="1.8" fill="#a5f3fc" />
+          </g>
           <path d="M28 28 L32 28 L33 100 L27 100 Z" fill="#78350f" stroke="#451a03" strokeWidth="1.5" />
         </svg>
 
         {/* 9. Cute Potion Bottle - Purple/Love Vial (Lower-Right Inner, Desktop) */}
         <svg
           viewBox="0 0 68 88"
-          className="hp-float-object hidden md:block absolute bottom-[18%] right-[13%] w-12 opacity-[0.32]"
-          style={floatStyle("-9deg", "8.2s", "-3.5s")}
+          className="hp-float-object hidden md:block absolute bottom-[18%] right-[13%] w-12 opacity-[0.35]"
+          style={floatStyle("-9deg", "-11px", "-17px", "7deg", "5.1s", "-3.5s")}
         >
           <rect x="26" y="8" width="16" height="10" rx="2" fill="#a16207" stroke="#451a03" strokeWidth="2" />
           <rect x="22" y="18" width="24" height="6" rx="2.5" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.5" />
